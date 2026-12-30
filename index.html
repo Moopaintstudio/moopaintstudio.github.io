@@ -102,7 +102,8 @@ details label{display:block;font-weight:700;margin-top:14px}details input{margin
 .tap{animation-name:tap;animation-duration:1s}@keyframes tap{0%,100%{transform:translate(var(--a),var(--b))}50%{transform:translate(var(--a),calc(var(--b) + 26px))}}
 #left{margin:0;font-weight:700}
 @media(max-width:760px),(orientation:portrait){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#left{grid-column:1/-1}}
-#songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#songs a{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:14px;padding:8px 14px;min-height:48px;font-size:15px;line-height:1.25}#songs b{display:block;font-size:17px}#songs a:last-child:nth-child(odd){grid-column:1/-1}
+#songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#songs a{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:14px;padding:8px 14px;min-height:48px;font-size:15px;line-height:1.25}#songs b{display:block;font-size:17px}#songs a:last-child:nth-child(odd){grid-column:1/-1}#songs a[aria-current]{outline:4px solid var(--ink)}
+#jam{grid-column:1/-1;background:var(--paper);color:var(--ink);border-radius:16px;padding:12px;max-width:480px;width:100%;box-sizing:border-box;scroll-margin:12px}#jam[hidden]{display:none}#jam .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}#jam p{margin:0;font-size:17px;font-weight:700}#jam iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:10px;background:#000}
 details p{max-width:66ch;margin:6px 0}
 .st{animation:st .28s both;transform-box:fill-box;transform-origin:left}@keyframes st{from{transform:scaleX(0)}}
 .pulse{animation:pu .7s 4 alternate}@keyframes pu{to{opacity:.25}}
@@ -172,10 +173,11 @@ details p{max-width:66ch;margin:6px 0}
 <div class="row" id="play"><button id="hint">Hint</button><button id="undo">Undo</button><button id="clear">Start again</button></div>
 <div id="end" hidden><div id="pots" class="real"></div><div class="row"><button class="real" id="again">New board</button><button class="go" id="next">Next painting</button><button id="tune" class="real">Play its song</button></div>
 <p class="real" style="margin:14px 0 8px">Tap the picture to play with it! Or pick a colour to repaint it.</p><div class="row real" id="pal"></div>
-<p class="real" style="margin:18px 0 8px"><b>Songs on YouTube</b><br>Ask a grown-up before you open one.</p><div id="songs" class="real">
+<p class="real" style="margin:18px 0 8px"><b>Songs on YouTube</b><br><span id="songtip">Ask a grown-up before you open one.</span></p><div id="songs" class="real">
 <a href="https://www.youtube.com/watch?v=yebNIHKAC4A" target="_blank" rel="noopener noreferrer"><b>Golden</b>KPop Demon Hunters</a>
 <a href="https://www.youtube.com/watch?v=UpsKGvPjAgw" target="_blank" rel="noopener noreferrer"><b>Steal My Girl</b>One Direction</a>
 <a href="https://www.youtube.com/watch?v=QH9vvwPPBS8" target="_blank" rel="noopener noreferrer"><b>Afterthought</b>Joji and BENEE</a></div></div>
+<section id="jam" aria-label="Song player" hidden><div class="top"><p id="jamt"></p><button id="jamx" class="go">Stop song</button></div><div id="jamv"></div></section>
 </aside></main>
 <section id="gal"><div class="top"><h2 id="galt">Your gallery</h2><button id="rename">Change name</button></div><div id="wall"></div></section>
 <details><summary>For grown-ups</summary>
@@ -184,7 +186,7 @@ details p{max-width:66ch;margin:6px 0}
 <label for="file">Use a song file you own as the win music</label><input id="file" type="file" accept="audio/*">
 <label for="from">Start the song at (seconds)</label><input id="from" type="number" min="0" step="1" inputmode="numeric" value="0" style="width:130px">
 <p id="own" aria-live="polite">No song chosen yet. The first 25 seconds from your start point will play after each win.</p>
-<p>Song links open YouTube, outside this game, where adverts may play. The videos are on the channels of Sony Pictures Animation (Golden), OneDirectionVEVO (Steal My Girl) and 88rising (Afterthought). The songs belong to their owners, who are not connected with this game. The music inside the game was made for it.</p>
+<p>On the game's web page, songs play in a YouTube player inside the game; adverts may play, and tapping the YouTube logo or video title opens YouTube. In other copies, song links open YouTube. YouTube may collect data when a song is played. The videos are on the channels of Sony Pictures Animation (Golden), OneDirectionVEVO (Steal My Girl) and 88rising (Afterthought). The songs belong to their owners, who are not connected with this game. The music inside the game was made for it.</p>
 <p>Moo and the artist speak with computer-made voices (Kokoro). Turn them off with the Voices button in How to play.</p>
 <p>The name, progress and your song are kept in this browser on this device.</p></details>
 <script>
@@ -470,7 +472,14 @@ const STY={
  stage:{bpm:128,bars:8,ch:[[57,60,64],[53,57,60],[50,53,57],[52,56,59]],sc:[0,3,5,7,10],root:69,beat:[1,0,0,1,0,1,1,0],lead:'sawtooth',cut:2600},
  band:{bpm:118,bars:8,ch:[[60,64,67],[65,69,72],[57,60,64],[55,59,62]],sc:[0,2,4,7,9],root:72,beat:[1,1,0,1,1,0,1,0],lead:'triangle',cut:5000},
  dream:{bpm:74,bars:5,ch:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],sc:[0,2,4,7,9],root:72,beat:[1,0,0,1,0,0,1,0],lead:'sine',cut:1800}};
-function win(taste){ taste=taste===1;stop();if(!S.sound)return;
+/* YouTube's own player, shown inside the game. It is only loaded when a song is tapped. */
+const YT='https://www.youtube-nocookie.com',INSIDE=/^(moopaintstudio\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
+function unjam(){if($('jam').hidden)return;$('jam').hidden=true;$('jamv').replaceChildren();document.querySelectorAll('#songs a').forEach(a=>a.removeAttribute('aria-current'))}
+function jam(a){unjam();hushChat();stop();const f=document.createElement('iframe'),t=a.querySelector('b').textContent;f.title=t+' on YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src=YT+'/embed/'+new URL(a.href).searchParams.get('v')+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);f.onload=()=>f.contentWindow.postMessage('{"event":"listening","id":1}',YT);
+  $('jamt').textContent=t;$('jamv').append(f);$('jam').hidden=false;a.setAttribute('aria-current','true');$('jam').scrollIntoView({block:'nearest'})}
+addEventListener('message',e=>{const f=$('jamv').firstChild;if(e.origin!==YT||!f||e.source!==f.contentWindow)return;try{const d=JSON.parse(e.data);if((d.event==='onStateChange'?d.info:d.info?.playerState)===0)unjam()}catch(x){}});
+function win(taste){ taste=taste===1;if(taste)unjam();if(!$('jam').hidden)return;stop();if(!S.sound)return;
   try{wake();const t0=ac.currentTime+.08;bus=ac.createGain();bus.connect(ac.destination);const out=bus;
     if(S.music==='own'&&ownBuf){const n=ac.createBufferSource(),at=S.from<ownBuf.duration?S.from:0;n.buffer=ownBuf;n.connect(out);out.gain.setValueAtTime(.8,t0);const e=taste?6:25;out.gain.setValueAtTime(.8,t0+e-3);out.gain.linearRampToValueAtTime(0,t0+e);n.start(t0,at,e);return}
     const T=STY[S.music]||STY.stage,b=60/T.bpm,hz=m=>440*2**((m-69)/12),dream=T===STY.dream,band=T===STY.band;out.gain.value=.75;
@@ -511,7 +520,7 @@ function open(id,keep){noParty();clean();told={};stumble=0;$('gal').classList.re
 const upNext=()=>{const i=LV.indexOf(L);return LV.slice(i+1).find(l=>!S.done[l.id])||LV.find(l=>!S.done[l.id])};
 const top_=()=>scrollTo({top:0});
 function ban(t,p){document.querySelectorAll('.ban').forEach(e=>e.remove());const d=document.createElement('div');d.className='ban'+(p?' p':'');d.textContent=t;document.body.append(d);[4,7,9].forEach((n,i)=>note(n,i*.1,.35));setTimeout(()=>d.remove(),1700)}
-function prac(i){const l=PR[i];if(S.done[l.id]){S.got[l.id]=1;delete S.done[l.id]}open(l.id);top_();ban('Practice '+(i+1),1)}
+function prac(i){unjam();const l=PR[i];if(S.done[l.id]){S.got[l.id]=1;delete S.done[l.id]}open(l.id);top_();ban('Practice '+(i+1),1)}
 const goal=()=>LV.includes(L)&&!isDone()?L:upNext(); // an unfinished painting comes first, just as it was left
 function real(){const l=goal();l?open(l.id,l===L):sized('Small');top_();ban('Real game!')}
 function bonus(q){const l=recut(q);S.sur[l.id]=l;delete S.done[l.id];delete S.paint[l.id];delete S.star[l.id];open(l.id)}
@@ -688,7 +697,7 @@ function joinIn(){ // the player paints and lifts on the show board
   V.onpointercancel=()=>{a=null;tryR=null;paintShow()};
   const nudge=()=>{nope();paintShow();$('cap').textContent=STEP[di].tap?'Nearly! Tap the blue patch, where the hand is.':'Nearly! Start at the hand and slide across 3 squares.'}}
 const rest=v=>document.querySelectorAll('header,main,#gal,details').forEach(e=>e.inert=v);
-function show(){hushChat();stop();noParty();dplay=true;cast();$('how').hidden=false;$('how').scrollTop=0;document.body.style.overflow='hidden';rest(true);frame(0);$('shut').focus()}
+function show(){unjam();hushChat();stop();noParty();dplay=true;cast();$('how').hidden=false;$('how').scrollTop=0;document.body.style.overflow='hidden';rest(true);frame(0);$('shut').focus()}
 function shut(){clearTimeout(dt);quiet();noParty();$('how').hidden=true;document.body.style.overflow='';rest(false);S.how=1;save();$('help').focus({preventScroll:true})}
 document.addEventListener('visibilitychange',()=>{if($('how').hidden){if(document.hidden)hushChat();return}if(document.hidden){clearTimeout(dt);quiet()}else if(dplay&&!STEP[di].pop&&di<STEP.length-1)frame(di)});
 addEventListener('resize',()=>{if(!$('how').hidden&&pos.cow)block({...STEP[di],g:['','']},1)});
@@ -737,13 +746,13 @@ function start(d){let o=d&&d.v?d:null;if(!o)try{o=JSON.parse(localStorage.getIte
     else if(e.key==='Escape'){drag=null;draw()}};
   $('hint').onclick=hint;$('undo').onclick=()=>{clean();S.placed=hist.pop()||[];showEq();save();draw()};
   $('clear').onclick=()=>{clean();hist.push([...S.placed]);S.placed=[];showEq();say('A clean page. Undo brings your patches back.');save();draw()};
-  $('next').onclick=next;howto();whoami();$('tune').onclick=win;$('lev').onclick=pick;$('again').onclick=again;
+  $('next').onclick=next;howto();whoami();$('tune').onclick=()=>{unjam();win()};$('jamx').onclick=()=>{const a=document.querySelector('#songs [aria-current]');unjam();(a?.offsetParent?a:$('lev')).focus({preventScroll:true})};if(INSIDE){$('songtip').textContent='Ask a grown-up first. The song plays right here, and you can keep painting!';$('songs').onclick=e=>{const a=e.target.closest('a');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();jam(a)}}}$('lev').onclick=pick;$('again').onclick=again;
   $('pshut').onclick=()=>{unpick();$('lev').focus({preventScroll:true});coach()};$('pick').onkeydown=e=>{if(e.key==='Escape')$('pshut').click()};
   $('mygal').onclick=()=>{unpick();$('gal').classList.add('see');$('gal').scrollIntoView()};
   $('gop').onclick=()=>{unpick();const i=PR.findIndex(l=>!tick(l));prac(i<0?0:i)};$('gor').onclick=()=>{unpick();real()};
   $('sz').onclick=e=>{const b=e.target.closest('button');if(!b)return;unpick();sized(b.dataset.k);top_();ban('Real game!')};
   $('pst').onclick=$('where').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!$('pick').hidden)unpick();b.id==='toreal'?real():prac(b.id==='toprac'?0:+b.dataset.p)};$('mus').value=!S.sound?'off':S.music==='own'?'stage':S.music;$('mus').onchange=e=>{const v=e.target.value;S.sound=v!=='off';if(S.sound)S.music=v;save();hushChat();
-    if(!S.sound){stop();if(L.tips&&!isDone())coach();else say('Shhh! All sounds are off now, even our voices.');return}
+    if(!S.sound){unjam();stop();if(L.tips&&!isDone())coach();else say('Shhh! All sounds are off now, even our voices.');return}
     win(1);say(v==='own'?'This is your own song! It plays each time you finish a real painting.':`Listen! This is ${e.target.selectedOptions[0].text}. It plays each time you finish a real painting.`,1);if(L.tips&&!isDone())later(coach,7500)};$('from').value=S.from;$('from').onchange=e=>{S.from=Math.max(0,+e.target.value||0);save()};own();
   const pal=()=>$('pal').innerHTML=`<button id="c-play" data-c="" aria-pressed="${!brush}">Play</button>`+Object.keys(COL).map(c=>`<button id="c-${c}" data-c="${c}" style="background:${COL[c]}" aria-label="${CN[c]}" aria-pressed="${c===brush}"></button>`).join('');pal();
   $('pal').onclick=e=>{const b=e.target.closest('button');if(b){brush=b.dataset.c||null;pal();$('c-'+(brush||'play')).focus()}};
