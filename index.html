@@ -102,7 +102,7 @@ details label{display:block;font-weight:700;margin-top:14px}details input{margin
 .tap{animation-name:tap;animation-duration:1s}@keyframes tap{0%,100%{transform:translate(var(--a),var(--b))}50%{transform:translate(var(--a),calc(var(--b) + 26px))}}
 #left{margin:0;font-weight:700}
 @media(max-width:760px),(orientation:portrait){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#left{grid-column:1/-1}}
-#songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#songs a{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:14px;padding:8px 14px;min-height:48px;font-size:15px;line-height:1.25}#songs b{display:block;font-size:17px}
+#songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#songs a{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:14px;padding:8px 14px;min-height:48px;font-size:15px;line-height:1.25}#songs b{display:block;font-size:17px}#songs a:last-child:nth-child(odd){grid-column:1/-1}
 details p{max-width:66ch;margin:6px 0}
 .st{animation:st .28s both;transform-box:fill-box;transform-origin:left}@keyframes st{from{transform:scaleX(0)}}
 .pulse{animation:pu .7s 4 alternate}@keyframes pu{to{opacity:.25}}
@@ -175,7 +175,6 @@ details p{max-width:66ch;margin:6px 0}
 <p class="real" style="margin:18px 0 8px"><b>Songs on YouTube</b><br>Ask a grown-up before you open one.</p><div id="songs" class="real">
 <a href="https://www.youtube.com/watch?v=yebNIHKAC4A" target="_blank" rel="noopener noreferrer"><b>Golden</b>KPop Demon Hunters</a>
 <a href="https://www.youtube.com/watch?v=UpsKGvPjAgw" target="_blank" rel="noopener noreferrer"><b>Steal My Girl</b>One Direction</a>
-<a href="https://www.youtube.com/watch?v=YWN81V7ojOE" target="_blank" rel="noopener noreferrer"><b>Sanctuary</b>Joji</a>
 <a href="https://www.youtube.com/watch?v=QH9vvwPPBS8" target="_blank" rel="noopener noreferrer"><b>Afterthought</b>Joji and BENEE</a></div></div>
 </aside></main>
 <section id="gal"><div class="top"><h2 id="galt">Your gallery</h2><button id="rename">Change name</button></div><div id="wall"></div></section>
@@ -185,7 +184,7 @@ details p{max-width:66ch;margin:6px 0}
 <label for="file">Use a song file you own as the win music</label><input id="file" type="file" accept="audio/*">
 <label for="from">Start the song at (seconds)</label><input id="from" type="number" min="0" step="1" inputmode="numeric" value="0" style="width:130px">
 <p id="own" aria-live="polite">No song chosen yet. The first 25 seconds from your start point will play after each win.</p>
-<p>Song links open YouTube, outside this game, where adverts may play. The videos are on the channels of Sony Pictures Animation (Golden), OneDirectionVEVO (Steal My Girl) and 88rising (Sanctuary, Afterthought). The songs belong to their owners, who are not connected with this game. The music inside the game was made for it.</p>
+<p>Song links open YouTube, outside this game, where adverts may play. The videos are on the channels of Sony Pictures Animation (Golden), OneDirectionVEVO (Steal My Girl) and 88rising (Afterthought). The songs belong to their owners, who are not connected with this game. The music inside the game was made for it.</p>
 <p>Moo and the artist speak with computer-made voices (Kokoro). Turn them off with the Voices button in How to play.</p>
 <p>The name, progress and your song are kept in this browser on this device.</p></details>
 <script>
