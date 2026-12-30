@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Moo the painting cow beside pictures of a cat, a penguin, a castle and a sleeping moon">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A children's maths painting game with a painter cow. Drag rectangles over a grid so each covers its number of squares, using tables up to 20, plus-and-times clues and logic to reveal a picture that comes alive, moves and does a trick when tapped. Each win plays pop music made from the painting. Players can type a name to put on their studio. It opens with an animated how-to-play demo, picture rules and guided practice boards. Five chapters, bright yellow studio, brush strokes and a gallery. Similar to Shikaku, an area and times-tables puzzle.">
+<meta name="claude:search" content="A children's maths painting game with a painter cow. Drag rectangles over a grid so each covers its number of squares, using tables up to 20, plus-and-times clues and logic to reveal a picture that comes alive, moves and does a trick when tapped. Each win plays pop music made from the painting. Players can type a name to put on their studio. It opens with a playful talk between the cow and the artist that teaches the rules, then practice boards. Wins end with balloons to pop. Five chapters, bright yellow studio, brush strokes and a gallery. Similar to Shikaku, an area and times-tables puzzle.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--wall:#ffc62e;--ink:#2c2540;--hot:#d6245f;--paper:#fffaf0;--floor:#e79a1c}
@@ -54,9 +54,15 @@ details label{display:block;font-weight:700;margin-top:14px}details input{margin
 .dot{z-index:9;position:fixed;top:-30px;width:18px;height:18px;border-radius:50% 46% 54% 48%;pointer-events:none;animation:fall 2.6s ease-in both}@keyframes fall{to{transform:translateY(110vh) rotate(400deg)}}
 #how{position:fixed;inset:0;z-index:5;background:var(--wall);overflow-y:auto;padding:14px max(16px,3vw) 40px}
 #how>div{max-width:980px;margin:auto}#how h2{font-size:30px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-#demo{display:grid;grid-template-columns:minmax(0,min(48vh,420px)) minmax(0,1fr);gap:16px 28px;align-items:center}
-#show{display:block;width:100%;background:var(--paper);border:12px solid #a8683a;border-radius:8px}
-#cap{margin:0 0 14px;background:var(--paper);border-radius:18px;padding:16px 18px;font-size:21px;line-height:1.35;min-height:150px;display:flex;align-items:center}
+#demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(46dvh,420px)) minmax(0,1fr);grid-template-areas:"bub bub bub" "cow show kid" "ctl ctl ctl";gap:20px 18px;align-items:end;justify-items:center}
+#show{grid-area:show;display:block;overflow:visible;position:relative;z-index:1;width:100%;background:var(--paper);border:12px solid #a8683a;border-radius:8px;user-select:none;-webkit-user-select:none}#show.turn{cursor:pointer;box-shadow:0 0 0 6px var(--hot)}
+#bub{grid-area:bub;position:relative;width:min(100%,720px);background:var(--paper);border-radius:24px;padding:12px 22px 14px;min-height:104px}#bub::after{content:"";position:absolute;bottom:-20px;border:12px solid transparent;border-top-color:var(--paper);border-bottom:0;border-top-width:21px}#bub.sm::after{left:9%}#bub.sa::after{right:9%}#bub.sa{text-align:right}#bub.in{animation:bub .3s cubic-bezier(.3,1.6,.5,1)}@keyframes bub{from{transform:scale(.92)}}
+#sp{color:var(--hot);font-size:17px;line-height:1.2}#cap{margin:0;font-size:clamp(20px,3.5vw,28px);line-height:1.25;font-weight:700}
+#cow{grid-area:cow}#kid{grid-area:kid;background:none;box-shadow:none;padding:0}#cow,#kid{display:grid;justify-items:center;text-align:center;font-size:19px;width:100%}#cow svg,#kid svg{display:block;height:min(40dvh,330px);width:100%;overflow:visible}#kid small{font-size:14px;font-weight:500}#ctl{grid-area:ctl;width:min(100%,720px)}#ctl .row{justify-content:center}
+.tk,.ohh{display:none}.talk .tk{display:inline;transform-box:fill-box;transform-origin:50% 50%;animation:tk .17s 9 alternate both}@keyframes tk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}.talk .sm{visibility:hidden}.oh .ohh{display:inline}.oh .tk{display:inline;animation:none}.oh .sm{visibility:hidden}
+.talk .arm{transform-box:fill-box;transform-origin:50% 100%;animation:wv .4s 4 alternate}@keyframes wv{to{transform:rotate(9deg)}}.cross{transform-box:fill-box;transform-origin:50% 50%;animation:crs .14s 12 alternate}@keyframes crs{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.party{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}.party button{position:absolute;width:clamp(74px,14vw,122px);background:none;box-shadow:none;padding:0;pointer-events:auto;animation:pin 1.5s cubic-bezier(.2,.8,.3,1) var(--d) both,bob 1.9s ease-in-out calc(1.5s + var(--d)) infinite alternate}.party svg{display:block;width:100%;overflow:visible}.party text{font:800 29px 'Baloo 2','Trebuchet MS',sans-serif;text-anchor:middle;dominant-baseline:central}@keyframes pin{from{transform:translateY(110vh)}}@keyframes bob{from{transform:rotate(0)}to{transform:translateY(-14px) rotate(var(--w))}}.party.bye{transition:transform 1.7s ease-in;transform:translateY(-110vh)}
+.party i{position:absolute;width:15px;height:15px;margin:-7px;border-radius:50%;animation:bst .6s ease-out both}@keyframes bst{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}.party .ans{position:absolute;translate:-50% -50%;font-size:58px;line-height:1;color:var(--hot);-webkit-text-stroke:10px var(--paper);paint-order:stroke fill;animation:ans 1.2s ease-out both}@keyframes ans{from{transform:scale(.4)}25%{transform:scale(1.15)}75%{opacity:1}to{transform:translateY(-46px);opacity:0}}
 #bar{display:flex;gap:6px;margin-bottom:14px}#bar i{flex:1;height:8px;border-radius:4px;background:#fff8}#bar i.on{background:var(--hot)}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px}.cards svg{display:block;width:100%;background:var(--paper);border-radius:8px}.cards b{display:block;font-size:19px;line-height:1.15;margin:10px 0 4px}.cards p{margin:0;font-size:16px}
 #how text,#wall text{font-family:inherit;font-weight:800;text-anchor:middle;dominant-baseline:central}
@@ -87,7 +93,7 @@ details label{display:block;font-weight:700;margin-top:14px}details input{margin
 .hand{pointer-events:none;transform:translate(var(--a),var(--b));animation:slide 2.4s ease-in-out infinite}@keyframes slide{0%,18%{transform:translate(var(--a),var(--b))}72%,100%{transform:translate(var(--c),var(--d))}}
 .tap{animation-name:tap;animation-duration:1s}@keyframes tap{0%,100%{transform:translate(var(--a),var(--b))}50%{transform:translate(var(--a),calc(var(--b) + 26px))}}
 #left{margin:0;font-weight:700}
-@media(max-width:760px),(orientation:portrait){#demo{grid-template-columns:minmax(0,1fr)}#show{max-width:min(100%,46vh);margin:auto}#cap{min-height:112px;font-size:19px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#left{grid-column:1/-1}}
+@media(max-width:760px),(orientation:portrait){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#left{grid-column:1/-1}}
 #songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#songs a{background:var(--paper);color:var(--ink);text-decoration:none;border-radius:14px;padding:8px 14px;min-height:48px;font-size:15px;line-height:1.25}#songs b{display:block;font-size:17px}
 details p{max-width:66ch;margin:6px 0}
 .st{animation:st .28s both;transform-box:fill-box;transform-origin:left}@keyframes st{from{transform:scaleX(0)}}
@@ -95,6 +101,7 @@ details p{max-width:66ch;margin:6px 0}
 .moo.happy{animation:hop .35s 4 alternate}@keyframes hop{to{transform:translateY(-9px)}}
 .moo .yay{display:none}.moo.happy .yay{display:inline}.moo.happy .calm{display:none}
 @media(max-width:760px),(orientation:portrait){main{grid-template-columns:minmax(0,1fr);justify-items:center}main{gap:34px}#easel{width:min(100%,max(300px,calc(100dvh - 370px)))}aside{width:min(100%,680px);grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}#talk,#play,#end{grid-column:1/-1}#talk{grid-row:2;grid-template-columns:92px minmax(0,1fr)}#say{min-height:76px}h2{font-size:28px}#eq{font-size:34px;min-height:36px}}
+@media(max-width:699px){#demo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"show show" "bub bub" "cow kid" "ctl ctl";gap:12px}#show{width:min(100%,38dvh)}#bub{padding:8px 16px 10px;min-height:92px}#bub.sm::after{left:20%}#bub.sa::after{right:20%}#cap{font-size:19px}#cow svg,#kid svg{height:128px}#how .top h2{font-size:24px}#ctl .row{gap:8px}#ctl button{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.dot{display:none}}
 </style></head><body>
 <header><h1 id="title">Moo paint studio</h1><nav><button id="help" class="go">How to play</button><button id="lev">All levels</button><select id="mus" aria-label="Music and sound"><option value="stage">Stage pop</option><option value="band">Boy band pop</option><option value="dream">Slow and dreamy</option><option value="own" disabled>Our own song</option><option value="off">Sound off</option></select></nav></header>
@@ -104,10 +111,10 @@ details p{max-width:66ch;margin:6px 0}
 <div class="row"><button class="go" id="enter" type="submit">Start painting</button><button id="skip" type="button">Skip</button></div>
 <p>Your name stays on this device.</p></form></div>
 <div id="how" role="dialog" aria-modal="true" aria-label="How to play" hidden><div>
-<div class="top"><h2>How to play</h2><button id="shut">Close</button></div>
-<div id="demo"><svg id="show" viewBox="0 0 500 500" role="img" aria-label="Moo solving a small painting"></svg>
-<div><p id="cap" aria-live="polite"></p><div id="bar" aria-hidden="true"></div>
-<div class="row"><button id="back">Back</button><button id="run">Pause</button><button id="fwd">Next</button><button id="try" class="go">Try it with Moo</button></div></div></div>
+<div class="top"><h2 id="showt">How to play</h2><button id="shut">Close</button></div>
+<div id="demo"><div id="bub"><b id="sp"></b><p id="cap" aria-live="polite"></p></div>
+<div id="cow"></div><svg id="show" viewBox="0 0 500 500" role="img" aria-label="Moo and the artist solving a small painting together"></svg><button id="kid" type="button"></button>
+<div id="ctl"><div id="bar" aria-hidden="true"></div><div class="row"><button id="back">Back</button><button id="run">Pause</button><button id="fwd">Next</button><button id="try" class="go">Let me paint!</button></div></div></div>
 <h2 style="margin-top:34px">The rules</h2><div id="rules" class="cards"></div>
 <h2 style="margin-top:34px">What the numbers tell you</h2><div id="nums" class="cards"></div>
 </div></div>
@@ -279,7 +286,7 @@ const chap=l=>l.id.startsWith('sur')?CH.findIndex(c=>l.id.slice(3) in c[2])+1:l.
 const COL={S:'#8fd3ee',W:'#f1e4cc',R:'#e5383b',Y:'#ffd23f',O:'#ff8c42',B:'#2176c7',N:'#9c5a35',G:'#4caf50',P:'#ff7eb6',K:'#2c2540',T:'#7fd6c2',M:'#b9a7d6',D:'#2b3678',C:'#a8c8ff'};
 const CN={S:'sky blue',W:'cream',R:'red',Y:'yellow',O:'orange',B:'blue',N:'brown',G:'green',P:'pink',K:'ink',T:'mint',M:'lilac',D:'midnight',C:'pale blue'};
 const $=i=>document.getElementById(i),KEY='moo-studio-1',U=100;
-let S={v:1,cur:'house',placed:[],done:{},paint:{},facts:{},miss:{},sur:{},sound:true,star:{},name:'',asked:0,draft:'',how:0,help:0,music:'stage',from:0,own:''},L,hist=[],drag=null,ghost=null,fresh=-1,mark=null,hintK=-1,hintS=0,brush=null,popNew=false,cur=null,ac,bus=null,ownRaw=null,ownBuf=null,noise,tm=[];
+let S={v:1,cur:'house',placed:[],done:{},paint:{},facts:{},miss:{},sur:{},sound:true,star:{},name:'',asked:0,draft:'',how:0,help:0,music:'stage',from:0,own:'',look:0},L,hist=[],drag=null,ghost=null,fresh=-1,mark=null,hintK=-1,hintS=0,brush=null,popNew=false,cur=null,ac,bus=null,ownRaw=null,ownBuf=null,noise,tm=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const later=(f,t)=>tm.push(setTimeout(f,t)),hush=()=>{if(bus){const b=bus;bus=null;try{b.gain.cancelScheduledValues(0);b.gain.setTargetAtTime(0,ac.currentTime,.05)}catch(e){}setTimeout(()=>b.disconnect(),400)}},stop=()=>{tm.forEach(clearTimeout);tm=[];hush()};
 const SC=[0,2,4,7,9],freq=n=>261.63*2**((SC[n%5]+12*Math.floor(n/5))/12);
@@ -372,7 +379,7 @@ function commit(r){
     else if(over)say(`I lifted off ${over>1?over+' patches that were':'a patch that was'} in the way. Paint ${over>1?'them':'it'} again somewhere else.`)},2600);
   save();draw();stats()}
 function finish(){const first=!S.done[L.id]&&!S.help;S.done[L.id]=1;if(!S.help&&!L.tips)S.star[L.id]=1;hist=[];wall();
-  later(()=>{fresh=-1;popNew=true;draw();showEq();say(L.tips?(L.id==='p3'?'You win! You know all the rules now. Tap Next to find your first hidden picture.':'You win! Every square is covered. Tap Next for the next practice.'):first?by()+up('You did it with no hints!')+' That is a gold star. Look, your picture is alive. Tap it!':by()+up('You painted it, and now it is alive!')+' Tap the picture and see what it does.',1);splash();win()},2300)}
+  later(()=>{fresh=-1;popNew=true;draw();showEq();say(L.tips?(L.id==='p3'?'You win! You know all the rules now. Tap Next to find your first hidden picture.':'You win! Every square is covered. Tap Next for the next practice.'):first?by()+up('You did it with no hints!')+' That is a gold star. Look, your picture is alive. Tap it!':by()+up('You painted it, and now it is alive!')+' Tap the picture and see what it does.',1);splash();win();later(()=>balloons(document.body,S.placed,()=>say('Pop-tastic! You popped every balloon. Now tap your picture!',1)),2600)},2300)}
 function splash(){const c=Object.values(COL);for(let i=0;i<36;i++){const d=document.createElement('i');d.className='dot';d.style.cssText=`left:${rnd(100)}vw;background:${c[rnd(c.length)]};animation-delay:${rnd(12)/10}s;scale:${.6+Math.random()}`;document.body.append(d);setTimeout(()=>d.remove(),4200)}}
 /* Original win music. The beat and chords belong to the style; the melody comes from the painting:
    patches are read left to right, and a patch nearer the top sings a higher note. */
@@ -413,7 +420,7 @@ function hint(){clean();
   steps.push(o.length>1?`${q[8]?sp(q[8])+' is '+n:'Look at the pink '+n}. It could be ${o.join(' or ')}. Which one fits?`:line(n)?`${n} only makes one long line, 1 × ${n}. Does it go across or down?`:`${n} can only be ${o[0]} here. Does it go across or down?`);
   const last=hintS>=steps.length;mark=last?{x:q[0],y:q[1],w:q[2],h:q[3],k:hintK}:{k:hintK};
   showEq();say(last?`The ${n} goes here. Before you paint it, count the rows and how many are in each row.`:steps[hintS]+' Tap Hint again for more help.');hintS++;save();draw()}
-function open(id,keep){clean();hist=[];hintK=-1;hintS=0;cur=null;if(!keep)S.help=0;L=[...PR,...LV].find(l=>l.id===id)||S.sur[id];if(!L){L=LV[0];id=L.id}
+function open(id,keep){noParty();clean();hist=[];hintK=-1;hintS=0;cur=null;if(!keep)S.help=0;L=[...PR,...LV].find(l=>l.id===id)||S.sur[id];if(!L){L=LV[0];id=L.id}
   S.cur=id;if(!keep)S.placed=S.done[id]?L.r.map((q,k)=>({x:q[0],y:q[1],w:q[2],h:q[3],k})):[...(L.pre||[])];
   showEq();
   const c=chap(L);say(isDone()?'One of your finished paintings. Tap it to see its trick!':id==='house'?'Each number tells you how many squares its patch needs. Drag a rectangle around a number!':c>3?'Work out each clue first. Do the times, then the plus. That is how many squares the patch needs!':c===3?'These use tables up to 20! Tip: 7 × 13 is 7 × 10 plus 7 × 3.':c===2?'Bigger patches now! Think of two numbers that multiply to make each clue.':'What is hiding in this one? Give every number its own rectangle.');
@@ -436,38 +443,96 @@ function own(){ // the song file stays in this browser
       try{await store('readwrite',s=>s.put(b,'song'))}catch(x){$('own').textContent+=' This browser could not keep it, so choose it again next time.'}}
     catch(x){$('own').textContent='That file could not be played. Try an MP3.'}};
   if(S.own)store('readonly',s=>s.get('song')).then(b=>{if(b){ownRaw=b;ready(S.own)}else throw 0}).catch(()=>{if(S.music==='own')S.music='stage'})}
-/* How to play: a small animated demo. Each step: caption, patches shown, drag being shown, tap, blocked number, win */
+/* The Moo and artist show: a short play that teaches the rules, then balloons to pop */
+const nm=()=>S.name||'Artist';
+const LOOK=[
+ {k:'#e8b48c',h:'#3b2418',s:'#8a5cd6',back:'M26 60Q22 18 60 18T94 60L98 118H82V70H38V118H22Z',front:'M29 58Q28 24 60 23T91 58Q80 46 72 36Q58 50 29 58Z'},
+ {k:'#c98a5e',h:'#1f1a24',s:'#ff8c42',back:'M10 34a17 17 0 1 0 34 0a17 17 0 1 0-34 0ZM76 34a17 17 0 1 0 34 0a17 17 0 1 0-34 0Z',front:'M28 60Q26 25 60 25T92 60Q86 42 60 40T28 60Z'},
+ {k:'#8d5a3b',h:'#241a1a',s:'#ffd23f',back:'M20 62a18 18 0 0 1 4-30a20 20 0 0 1 26-18a20 20 0 0 1 30 2a20 20 0 0 1 18 22a18 18 0 0 1 2 26a14 14 0 0 1-12 18H32a14 14 0 0 1-12-20Z',front:'M29 54Q30 28 60 28T91 54Q82 40 72 44Q62 34 52 43Q40 38 29 54Z'},
+ {k:'#f3cfb0',h:'#c9502a',s:'#2176c7',back:'M26 56Q24 20 60 20T94 56V84Q94 92 84 92H36Q26 92 26 84Z',front:'M29 60V46Q32 24 60 24T91 46V60Q88 48 82 46H38Q32 48 29 60Z'},
+ {k:'#d9a074',h:'#d6245f',s:'#1f8f8c',back:'M28 56Q26 22 60 20T92 56V72H28Z',front:'M29 56Q30 22 62 22Q92 24 91 56Q84 40 66 38Q48 38 29 56Z',ph:1}];
+function kid(n){const q=LOOK[n%LOOK.length];return `<svg class="moo kid" viewBox="0 0 120 215" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="${q.back}" fill="${q.h}"/><path d="M42 206V176H57V206ZM63 206V176H78V206Z" fill="#2b3678"/><path d="M36 214a10 9 0 0 1 21 0ZM63 214a10 9 0 0 1 21 0Z" fill="#d6245f"/>
+<path d="M88 118Q106 134 102 160" fill="none" stroke="${q.k}" stroke-width="13" stroke-linecap="round"/><path d="M51 84H69V108H51Z" fill="${q.k}"/><path d="M40 104Q60 96 80 104Q92 108 92 124L88 184H32L28 124Q28 108 40 104Z" fill="${q.s}"/><path d="M42 122H78V184H42Z" fill="#fffaf0"/><path d="M46 104V124M74 104V124" stroke="#fffaf0" stroke-width="6"/><circle cx="52" cy="140" r="5" fill="#d6245f"/><circle cx="67" cy="152" r="6" fill="#2176c7"/><circle cx="53" cy="168" r="6" fill="#4caf50"/>
+<g class="arm"><path d="M32 118Q12 116 14 92" fill="none" stroke="${q.k}" stroke-width="13" stroke-linecap="round"/><path d="M19 100L6 58" stroke="#a8683a" stroke-width="5" stroke-linecap="round"/><path d="M9 62L0 60Q-2 46 2 38Q12 46 12 58Z" fill="#ffd23f"/></g>
+<ellipse cx="60" cy="62" rx="31" ry="32" fill="${q.k}"/><circle cx="29" cy="64" r="6" fill="${q.k}"/><circle cx="91" cy="64" r="6" fill="${q.k}"/><path d="${q.front}" fill="${q.h}"/><circle cx="40" cy="75" r="6" fill="#ff6f8a" opacity=".45"/><circle cx="80" cy="75" r="6" fill="#ff6f8a" opacity=".45"/><path d="M76 66l9-3" stroke="#2176c7" stroke-width="4" stroke-linecap="round"/>
+${q.ph?'<path d="M28 60Q28 14 60 14T92 60" fill="none" stroke="#2c2540" stroke-width="6"/><rect x="20" y="52" width="13" height="25" rx="6" fill="#ffd23f"/><rect x="87" y="52" width="13" height="25" rx="6" fill="#ffd23f"/>':''}
+<g class="calm"><g class="blink"><circle cx="48" cy="62" r="6" fill="#2c2540"/><circle cx="72" cy="62" r="6" fill="#2c2540"/><circle cx="50" cy="60" r="2" fill="#fff"/><circle cx="74" cy="60" r="2" fill="#fff"/></g><path class="sm" d="M52 78Q60 86 68 78" fill="none" stroke="#8f1440" stroke-width="3.500" stroke-linecap="round"/></g>
+<g class="yay" fill="none" stroke-width="4" stroke-linecap="round"><path d="M42 63Q48 54 54 63M66 63Q72 54 78 63" stroke="#2c2540"/><path class="sm" d="M49 76Q60 92 71 76Z" fill="#8f1440" stroke="#8f1440"/></g>
+<g class="ohh"><path d="M41 49Q47 43 53 47M67 47Q73 43 79 49" fill="none" stroke="#2c2540" stroke-width="3.500" stroke-linecap="round"/></g><ellipse class="tk" cx="60" cy="81" rx="8" ry="7" fill="#8f1440"/></svg>`}
+const cowBody=()=>`<svg class="moo cowy" viewBox="0 0 120 215" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M96 180Q116 176 112 150" fill="none" stroke="#2c2540" stroke-width="5" stroke-linecap="round"/><circle cx="112" cy="148" r="6" fill="#d6245f"/><path d="M34 180H56V212H34ZM64 180H86V212H64Z" fill="#fff"/><path d="M34 202H56V213H34ZM64 202H86V213H64Z" fill="#2c2540"/><path d="M36 100Q18 118 20 160Q22 190 60 190T100 160Q102 118 84 100Z" fill="#fff"/><path d="M22 136Q34 128 36 146T22 164ZM98 122Q84 122 88 138T100 150Z" fill="#2c2540"/><path d="M38 118H82L88 182H32Z" fill="#2176c7"/><circle cx="50" cy="146" r="6" fill="#ffd23f"/><circle cx="70" cy="158" r="7" fill="#ff7eb6"/><circle cx="54" cy="170" r="5" fill="#7fd6c2"/><path d="M26 128Q6 138 12 160" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+<g class="arm"><path d="M94 126Q112 120 108 96" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M103 104L116 60" stroke="#a8683a" stroke-width="5" stroke-linecap="round"/><path d="M111 64L120 62Q124 48 120 40Q110 48 109 60Z" fill="#d6245f"/><circle cx="107" cy="98" r="8" fill="#2c2540"/></g>${$('moo').innerHTML}<ellipse class="tk" cx="60" cy="108" rx="11" ry="8" fill="#8f1440"/></svg>`;
 const DEMO={id:'mush',w:5,h:5,r:[[0,0,5,2,'R',2,1],[0,2,1,3,'S',0,3],[1,2,3,2,'W',2,2],[4,2,1,3,'S',4,3],[1,4,3,1,'G',2,4]]};
-const dp=k=>{const q=DEMO.r[k];return{x:q[0],y:q[1],w:q[2],h:q[3],k}},wrong={x:0,y:3,w:3,h:1,k:1};
+const dp=k=>{const q=DEMO.r[k];return{x:q[0],y:q[1],w:q[2],h:q[3],k}},wrong={x:0,y:3,w:3,h:1,k:1},dall=[0,1,2,3,4].map(dp);
+/* who speaks (m Moo, a artist), what they say, mood (h happy, o oh no), then the board; go: the player does this move; pop: balloons */
 const STEP=[
- {t:'A picture is hiding on this board! Each number tells you how many squares to paint.',p:[]},
- {t:'The 10 needs a rectangle of 10 squares. Put your finger in one corner and slide to the opposite corner.',p:[],m:dp(0)},
- {t:'Let go and it is painted! 2 rows of 5 makes 10.',p:[dp(0)],f:1},
- {t:'Now the 3 on the left. Shall we try going across?',p:[dp(0)],m:wrong},
- {t:'Uh-oh! The 6 has turned red. It has no room left, so our 3 is in the wrong place.',p:[dp(0),wrong],no:2},
- {t:'No problem! Tap the patch to lift it off.',p:[dp(0),wrong],m:wrong,tap:1,no:2},
- {t:'This time the 3 goes down. Much better!',p:[dp(0)],m:dp(1)},
- {t:'Now the 6 fits: 2 rows of 3.',p:[dp(0),dp(1)],m:dp(2)},
- {t:'Paint the last two 3s so that no square is empty.',p:[dp(0),dp(1),dp(2),dp(3)],m:dp(4)},
- {t:'You win! Every square is covered and the picture comes alive. It is a mushroom!',p:[0,1,2,3,4].map(dp),win:1}];
-function pic(l,st){if(st.win)return scene(l,l===DEMO&&!$('how').hidden);let s='';const has=k=>st.p.some(p=>p.k===k);
-  if(!st.win)for(let i=1;i<Math.max(l.w,l.h);i++)s+=(i<l.w?`<path d="M${i*U} 0V${l.h*U}" stroke="#d9cdb4" stroke-width="3"/>`:'')+(i<l.h?`<path d="M0 ${i*U}H${l.w*U}" stroke="#d9cdb4" stroke-width="3"/>`:'');
+ {w:'a',t:()=>S.name?`Hi, Moo! I am ${S.name}. What is this place?`:'Hi, Moo! What is this place?',p:[]},
+ {w:'m',t:()=>`Moo-llo, ${nm()}! This is my paint studio. A secret picture is hiding on this board!`,e:'h',moo:1,p:[]},
+ {w:'a',t:'Ooh, I love secrets! How do we find it?',e:'h',p:[]},
+ {w:'m',t:'We paint! Each number says how many squares it wants. This 10 wants 10 squares.',p:[],ring:0},
+ {w:'a',t:'So I slide my finger from corner to corner?',p:[],m:dp(0)},
+ {w:'m',t:'SPLAT! 2 rows of 5 makes 10. You are a natural!',e:'h',p:[dp(0)],f:1},
+ {w:'a',t:'This is easy! My 3 can go across, like this.',e:'h',p:[dp(0)],m:wrong},
+ {w:'a',t:'Uh-oh. Moo, why is the 6 so cross with me?',e:'o',bad:1,p:[dp(0),wrong],no:2},
+ {w:'m',t:'Hee hee! Your 3 is sitting in its spot. Tap that patch to lift it off!',p:[dp(0),wrong],m:wrong,tap:1,no:2,go:1},
+ {w:'a',t:'Sorry, 6! What if my 3 goes down instead?',p:[dp(0)],m:dp(1)},
+ {w:'m',t:'Moo-vellous! Now the 6 is happy: 2 rows of 3.',e:'h',p:[dp(0),dp(1),dp(2)],f:1},
+ {w:'a',t:'And another 3 goes down here. What is left?',p:[dp(0),dp(1),dp(2),dp(3)],f:1},
+ {w:'m',t:'Just one! You do it. Slide across the last 3 squares.',p:[dp(0),dp(1),dp(2),dp(3)],m:dp(4),go:1},
+ {w:'a',t:'WOW! It is a mushroom, and it is alive!',e:'h',p:dall,win:1,cheer:1},
+ {w:'m',t:'Fill every square and your picture wakes up. But that is not the best bit...',p:dall,win:1},
+ {w:'a',t:'There is MORE? Tell me, tell me!',e:'h',p:dall,win:1},
+ {w:'m',t:'BALLOONS! Quick, pop them all!',e:'h',p:dall,win:1,pop:1},
+ {w:'m',t:()=>`Pop-tastic! You get balloons after every painting. Ready to paint, ${nm()}?`,e:'h',p:dall,win:1}];
+function pic(l,st){if(st.win)return scene(l,l===DEMO&&!$('how').hidden&&st.cheer);let s='';const has=k=>st.p.some(p=>p.k===k);
+  for(let i=1;i<Math.max(l.w,l.h);i++)s+=(i<l.w?`<path d="M${i*U} 0V${l.h*U}" stroke="#d9cdb4" stroke-width="3"/>`:'')+(i<l.h?`<path d="M0 ${i*U}H${l.w*U}" stroke="#d9cdb4" stroke-width="3"/>`:'');
   st.p.forEach((p,i)=>s+=patch(p,COL[l.r[p.k][4]],st.f&&i===st.p.length-1));
-  if(!st.win)l.r.forEach((q,k)=>{const on=has(k),d=/[RBNDKG]/.test(q[4]);s+=(on?'':`<circle cx="${q[5]*U+50}" cy="${q[6]*U+50}" r="38" fill="${st.no===k?'#c4161c':'#2c2540'}"/>`)+(st.no===k?`<circle class="pulse" cx="${q[5]*U+50}" cy="${q[6]*U+50}" r="47" fill="none" stroke="#c4161c" stroke-width="7"/>`:'')+`<text x="${q[5]*U+50}" y="${q[6]*U+54}" font-size="46" fill="${on&&!d?'#2c2540':'#fff'}">${q[9]||q[2]*q[3]}</text>`});
+  l.r.forEach((q,k)=>{const on=has(k),d=/[RBNDKG]/.test(q[4]),x=q[5]*U+50,y=q[6]*U+50,no=st.no===k,face=no&&l===DEMO;s+=(face?'<g class="cross">':'')+(on?'':`<circle cx="${x}" cy="${y}" r="38" fill="${no?'#c4161c':'#2c2540'}"/>`)+(no||st.ring===k?`<circle class="pulse" cx="${x}" cy="${y}" r="47" fill="none" stroke="${no?'#c4161c':'#d6245f'}" stroke-width="7"/>`:'')+(face?`<circle cx="${x-19}" cy="${y-40}" r="15" fill="#fff" stroke="#c4161c" stroke-width="4"/><circle cx="${x+19}" cy="${y-40}" r="15" fill="#fff" stroke="#c4161c" stroke-width="4"/><circle cx="${x-15}" cy="${y-37}" r="6" fill="#2c2540"/><circle cx="${x+15}" cy="${y-37}" r="6" fill="#2c2540"/><path d="M${x-38} ${y-62}L${x-6} ${y-50}M${x+38} ${y-62}L${x+6} ${y-50}" stroke="#2c2540" stroke-width="8" stroke-linecap="round"/>`:'')+`<text x="${x}" y="${y+4}" font-size="46" fill="${on&&!d?'#2c2540':'#fff'}">${q[9]||q[2]*q[3]}</text>${face?'</g>':''}`});
   if(st.m)s+=(st.tap?'':box2(st.m))+hand(st.m,st.tap);
   return s}
-let di=0,dplay=true,dt=0;
-function frame(i){clearTimeout(dt);di=Math.max(0,Math.min(STEP.length-1,i));const st=STEP[di],end=di===STEP.length-1;
-  $('show').innerHTML=pic(DEMO,st);$('cap').textContent=st.t;$('bar').innerHTML=STEP.map((_,j)=>`<i class="${j<=di?'on':''}"></i>`).join('');
+/* silly voices: Moo is low, the artist is high */
+function voice(w,t){const n=Math.min(11,Math.round(t.length/6)),b=w==='m'?150:430;for(let i=0;i<n;i++){const f=b*(1+((t.charCodeAt(i*5%t.length)*7)%9)/16);glide(f,f*(i===n-1&&/\?$/.test(t)?1.5:1.08),i*.095,.075,w==='m'?'triangle':'sine',w==='m'?.13:.07)}}
+/* balloons: each carries a sum from the painting, and popping it shows the answer */
+let party=null;
+const noParty=()=>{if(party){clearTimeout(party.t);party.el.remove();party=null}};
+function balloons(host,rs,done,stay){noParty();const N=8,el=document.createElement('div'),nar=innerWidth<700,rows=stay?(nar?[7,29]:[20,50]):[12,42],P=['R','Y','B','P','G','O','M','T'];el.className='party';
+  const facts=rs.map(r=>[`${r.h} × ${r.w}`,r.w*r.h]).filter(f=>f[1]>1).sort(()=>Math.random()-.5).slice(0,N);
+  el.innerHTML=Array.from({length:N},(_,i)=>{const f=facts[i],d=/[RBG]/.test(P[i]);return `<button type="button" data-a="${f?f[1]:''}" aria-label="Pop ${f?f[0]:'the funny balloon'}" style="left:${nar?2+(i%4)*23+rnd(6):3+(i%4)*24+rnd(7)}%;top:${rows[i>>2]+rnd(8)}%;--d:${(i*.13).toFixed(2)}s;--w:${(i%2?1:-1)*(4+rnd(5))}deg"><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M50 118Q40 134 52 158" fill="none" stroke="#2c2540" stroke-opacity=".5" stroke-width="3"/><path d="M42 122L50 110L58 122Z" fill="${COL[P[i]]}"/><ellipse cx="50" cy="58" rx="45" ry="55" fill="${COL[P[i]]}"/><ellipse cx="30" cy="30" rx="7" ry="13" fill="#fff" opacity=".75" transform="rotate(28 30 30)"/>${f?`<text x="50" y="64" font-size="${f[0].length>6?21:f[0].length>5?25:29}" fill="${d?'#fff':'#2c2540'}">${f[0]}</text>`:`<circle cx="35" cy="52" r="6" fill="#2c2540"/><circle cx="65" cy="52" r="6" fill="#2c2540"/><ellipse cx="50" cy="76" rx="10" ry="12" fill="#8f1440"/>`}</svg></button>`}).join('');
+  host.append(el);party={el,left:N,t:0};const me=party;
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;b.disabled=true;const r=b.getBoundingClientRect(),i=N-me.left;me.left--;
+    glide(900,110,0,.11,'square',.2);note(i+3,.05,.35,.16);
+    const a=document.createElement('b');a.className='ans';a.textContent=b.dataset.a||['Pop!','Boing!','Wheee!'][i%3];a.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height*.36}px`;el.append(a);
+    for(let j=0;j<9;j++){const q=document.createElement('i');q.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height*.36}px;background:${Object.values(COL)[rnd(9)]};--x:${Math.round(Math.cos(j*.7)*110)}px;--y:${Math.round(Math.sin(j*.7)*110)}px`;el.append(q);setTimeout(()=>q.remove(),700)}
+    setTimeout(()=>a.remove(),1300);b.style.visibility='hidden';
+    if(!me.left)setTimeout(()=>{if(party===me){noParty();done()}},1100)};
+  if(!stay)me.t=setTimeout(()=>{el.classList.add('bye');me.t=setTimeout(()=>{if(party===me)noParty()},1800)},16000)}
+let di=0,dplay=true,dt=0,tryR=null;
+const cast=()=>{$('cow').innerHTML=cowBody()+'<b>Moo</b>';$('kid').innerHTML=kid(S.look)+`<b></b><small>Tap for a new look</small>`;$('kid').querySelector('b').textContent=nm();$('showt').textContent=`The Moo and ${nm()} show`};
+function paintShow(x){const st=STEP[di];$('show').innerHTML=pic(DEMO,x?{...st,m:null}:st)+(x?box2(x):'')}
+function frame(i){clearTimeout(dt);di=Math.max(0,Math.min(STEP.length-1,i));const st=STEP[di],end=di===STEP.length-1,t=typeof st.t==='function'?st.t():st.t;tryR=null;
+  st.pop?balloons($('how'),dall,()=>frame(di+1),1):noParty();
+  paintShow();$('show').style.touchAction=st.go?'none':'';$('show').classList.toggle('turn',!!st.go);
+  $('cap').textContent=t;const B=$('bub');B.className=st.w==='m'?'sm':'sa';void B.offsetWidth;B.classList.add('in');$('sp').textContent=st.w==='m'?'Moo':nm();
+  for(const [id,w] of [['cow','m'],['kid','a']]){const s=$(id).querySelector('svg'),me=st.w===w;s.classList.toggle('talk',me);s.classList.toggle('happy',me&&st.e==='h'||!!st.pop||!!st.cheer);s.classList.toggle('oh',st.e==='o'&&w==='a')}
+  $('bar').innerHTML=STEP.map((_,j)=>`<i class="${j<=di?'on':''}"></i>`).join('');
   $('back').disabled=!di;$('fwd').disabled=end;$('run').textContent=end?'Watch again':dplay?'Pause':'Play';
-  if(st.f)[0,1].forEach(j=>note(4+j,j*.16));if(end){splash();[0,2,4,5,7,9].forEach((n,j)=>note(n,j*.15,.6))}
-  if(dplay&&!end)dt=setTimeout(()=>frame(di+1),st.m?6200:5000)}
+  if(st.moo)glide(190,120,0,.8,'sawtooth',.14);else if(st.bad)nope();else voice(st.w,t);
+  if(st.f)[0,1].forEach(j=>note(4+j,.25+j*.16));if(st.cheer){splash();[0,2,4,5,7,9].forEach((n,j)=>note(n,j*.15,.6))}
+  if(dplay&&!end&&!st.pop)dt=setTimeout(()=>frame(di+1),st.go?15000:Math.max(3000,1300+t.length*58)+(st.m?1500:0))}
+function joinIn(){ // the player paints and lifts on the show board
+  const V=$('show');let a=null,id=null;const cell=e=>{const r=V.getBoundingClientRect(),b=V.clientLeft,z=r.width-2*b,c=v=>Math.max(0,Math.min(4,Math.floor(v/z*5)));return{x:c(e.clientX-r.left-b),y:c(e.clientY-r.top-b)}},in_=(c,r)=>c.x>=r.x&&c.x<r.x+r.w&&c.y>=r.y&&c.y<r.y+r.h;
+  V.onpointerdown=e=>{const st=STEP[di];if(!st.go||e.button)return;const c=cell(e);if(st.tap){if(in_(c,st.m)){yes();frame(di+1)}else nudge();return}
+    id=e.pointerId;try{V.setPointerCapture(id)}catch(x){}a=c;clearTimeout(dt);tryR=box({a,b:c});paintShow(tryR)};
+  V.onpointermove=e=>{if(!a||e.pointerId!==id)return;const r=box({a,b:cell(e)});if(tryR&&r.x===tryR.x&&r.w===tryR.w&&r.y===tryR.y&&r.h===tryR.h)return;tryR=r;note(5+r.w*r.h%6,0,.08,.05);paintShow(r)};
+  V.onpointerup=e=>{if(!a||e.pointerId!==id)return;a=null;const m=STEP[di].m,r=tryR;tryR=null;if(m&&r&&r.x===m.x&&r.y===m.y&&r.w===m.w&&r.h===m.h)frame(di+1);else nudge()};
+  V.onpointercancel=()=>{a=null;tryR=null;paintShow()};
+  const nudge=()=>{nope();paintShow();$('cap').textContent=STEP[di].tap?'Nearly! Tap the blue patch, where the hand is.':'Nearly! Start at the hand and slide across 3 squares.'}}
 const rest=v=>document.querySelectorAll('header,main,#gal,details').forEach(e=>e.inert=v);
-function show(){stop();dplay=true;$('how').hidden=false;$('how').scrollTop=0;document.body.style.overflow='hidden';rest(true);frame(0);$('shut').focus()}
-function shut(){clearTimeout(dt);$('how').hidden=true;document.body.style.overflow='';rest(false);S.how=1;save();$('help').focus({preventScroll:true})}
+function show(){stop();noParty();dplay=true;cast();$('how').hidden=false;$('how').scrollTop=0;document.body.style.overflow='hidden';rest(true);frame(0);$('shut').focus()}
+function shut(){clearTimeout(dt);noParty();$('how').hidden=true;document.body.style.overflow='';rest(false);S.how=1;save();$('help').focus({preventScroll:true})}
+
 const by=()=>S.name?S.name+', ':'',up=t=>S.name?t[0].toLowerCase()+t.slice(1):t;
 function names(){$('title').textContent=S.name?S.name+"'s paint studio":'Moo paint studio';$('galt').textContent=S.name?S.name+"'s gallery":'Your gallery';$('rename').textContent=S.name?'Change name':'Add your name'}
-function ask(){stop();$('nick').value=S.draft||S.name;$('who').hidden=false;document.body.style.overflow='hidden';rest(true);$('nick').focus()}
+function ask(){stop();noParty();$('nick').value=S.draft||S.name;$('who').hidden=false;document.body.style.overflow='hidden';rest(true);$('nick').focus()}
 function asked(n){S.asked=1;S.draft='';if(n!==null)S.name=n;$('who').hidden=true;document.body.style.overflow='';rest(false);names();draw();save();
   if(!S.how)show();else{if(S.name)say(`Hello, ${S.name}! Welcome to your studio.`,1);$('rename').focus({preventScroll:true})}}
 function whoami(){const m=$('moo').cloneNode(true);m.removeAttribute('id');m.classList.add('live');$('moo2').append(m);
@@ -488,7 +553,7 @@ function howto(){
    ['Help, I am stuck!','The 6 turns red because the blue patch is in its way. There is no space for 6 squares.',{p:[across],no:0}],
    ['Fixed!','Tap the blue patch to lift it off. Paint it going down, and now the 6 fits.',{p:[down,six1]}]
   ].map(([t,d,st])=>`<div><svg viewBox="0 0 330 330" aria-hidden="true"><g transform="translate(15 15)">${pic(B,st)}</g></svg><b>${t}</b><p>${d}</p></div>`).join('');
-  $('help').onclick=show;$('shut').onclick=shut;$('back').onclick=()=>{dplay=false;frame(di-1)};$('fwd').onclick=()=>{dplay=false;frame(di+1)};
+  joinIn();$('kid').onclick=()=>{S.look=(S.look+1)%LOOK.length;save();const o=$('kid').querySelector('svg').getAttribute('class');$('kid').querySelector('svg').outerHTML=kid(S.look);$('kid').querySelector('svg').setAttribute('class',o);note(S.look+4,0,.3)};$('help').onclick=show;$('shut').onclick=shut;$('back').onclick=()=>{dplay=false;frame(di-1)};$('fwd').onclick=()=>{dplay=false;frame(di+1)};
   $('run').onclick=()=>{if(di===STEP.length-1){dplay=true;frame(0)}else{dplay=!dplay;frame(di)}};
   $('try').onclick=()=>{shut();delete S.done.p1;open('p1');scrollTo({top:0})};
   $('how').onkeydown=e=>{if(e.key==='Escape')shut()}}
