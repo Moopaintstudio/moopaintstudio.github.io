@@ -54,12 +54,20 @@ details label{display:block;font-weight:700;margin-top:14px}details input{margin
 .dot{z-index:9;position:fixed;top:-30px;width:18px;height:18px;border-radius:50% 46% 54% 48%;pointer-events:none;animation:fall 2.6s ease-in both}@keyframes fall{to{transform:translateY(110vh) rotate(400deg)}}
 #how{position:fixed;inset:0;z-index:5;background:var(--wall);overflow-y:auto;padding:14px max(16px,3vw) 40px}
 #how>div{max-width:980px;margin:auto}#how h2{font-size:30px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-#demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(46dvh,420px)) minmax(0,1fr);grid-template-areas:"bub bub bub" "cow show kid" "ctl ctl ctl";gap:20px 18px;align-items:end;justify-items:center}
-#show{grid-area:show;display:block;overflow:visible;position:relative;z-index:1;width:100%;background:var(--paper);border:12px solid #a8683a;border-radius:8px;user-select:none;-webkit-user-select:none}#show.turn{cursor:pointer;box-shadow:0 0 0 6px var(--hot)}
-#bub{grid-area:bub;position:relative;width:min(100%,720px);background:var(--paper);border-radius:24px;padding:12px 22px 14px;min-height:104px}#bub::after{content:"";position:absolute;bottom:-20px;border:12px solid transparent;border-top-color:var(--paper);border-bottom:0;border-top-width:21px}#bub.sm::after{left:9%}#bub.sa::after{right:9%}#bub.sa{text-align:right}#bub.in{animation:bub .3s cubic-bezier(.3,1.6,.5,1)}@keyframes bub{from{transform:scale(.92)}}
+#how{overflow-x:hidden}.top .row{flex-wrap:nowrap}#demo{display:grid;gap:16px}
+#stage{position:relative;display:grid;gap:26px;justify-items:center;padding-bottom:44px}#stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:74px;background:var(--floor);box-shadow:0 0 0 100vmax var(--floor);clip-path:inset(0 -100vmax);opacity:.55;z-index:-1}#how>div{position:relative;z-index:0}
+#show{display:block;overflow:visible;position:relative;z-index:1;width:min(46dvh,42vw,420px);background:var(--paper);border:12px solid #a8683a;border-radius:8px;user-select:none;-webkit-user-select:none}#show.turn{cursor:pointer;box-shadow:0 0 0 6px var(--hot)}
+#bub{position:relative;z-index:3;width:min(100%,620px);background:var(--paper);border-radius:24px;padding:10px 22px 14px;min-height:112px}#bub.sm{justify-self:start}#bub.sa{justify-self:end}#bub::after{content:"";position:absolute;bottom:-20px;left:var(--tx,40px);border:12px solid transparent;border-top-color:var(--paper);border-bottom:0;border-top-width:21px}#bub.in{animation:bub .3s cubic-bezier(.3,1.6,.5,1)}@keyframes bub{from{transform:scale(.92)}}
+.actor{position:absolute;left:0;top:0;width:0;height:0;padding:0;min-height:0;background:none;box-shadow:none;font-size:18px;z-index:2;pointer-events:none}.actor:active{box-shadow:none}.actor>b,.actor>small{position:absolute;left:-50px;width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:1.1}.actor>b{top:4px}.actor>small{top:23px;font-size:14px;font-weight:500}
+.flip{position:absolute;left:calc(var(--ah)*-.28);bottom:0;width:calc(var(--ah)*.56);height:var(--ah);pointer-events:none}#kid .flip{pointer-events:auto;cursor:pointer}.ges,.flip .moo{display:block;width:100%;height:100%;transform-origin:50% 100%}.flip svg{display:block;width:100%;height:100%;overflow:visible}#kid .flip{scale:.86;transform-origin:50% 100%}
+.actor>b,.actor>small{transition:opacity .3s}.hid>b{opacity:0}.lg{transform-box:fill-box;transform-origin:50% 0}.walk .lg{animation:lg .19s ease-in-out infinite alternate}.walk .l2{animation-direction:alternate-reverse}@keyframes lg{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}.walk .moo{animation:wdl .19s ease-in-out infinite alternate!important}@keyframes wdl{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(4deg)}}
+.flip .moo{animation:brth 1.5s ease-in-out infinite alternate}@keyframes brth{to{transform:scale(1.015,.982)}}.flip .moo.talk{animation:tlk .34s ease-in-out infinite alternate}@keyframes tlk{from{transform:rotate(-1.6deg)}to{transform:rotate(2.2deg) translateY(-3px)}}
+.g-jump{animation:gj .36s ease-out var(--gd) 6 alternate}@keyframes gj{from{transform:scale(1.05,.94)}to{transform:translateY(-34px) scale(.97,1.05)}}.g-dance{animation:gd .4s ease-in-out infinite alternate}@keyframes gd{from{transform:translate(-14px,0) rotate(-7deg)}to{transform:translate(14px,-20px) rotate(7deg)}}.g-spin{animation:gs .5s ease-in-out var(--gd) 3}@keyframes gs{0%{transform:none}25%{transform:translateY(-26px) rotate(-8deg)}49.9%{transform:translateY(0)}50%{transform:scaleX(-1)}75%{transform:translateY(-26px) scaleX(-1) rotate(-8deg)}99.9%{transform:scaleX(-1)}to{transform:none}}
+.g-lean{animation:gl .5s ease-out var(--gd) both,gl2 1s ease-in-out calc(var(--gd) + .5s) infinite alternate}@keyframes gl{to{transform:rotate(9deg)}}@keyframes gl2{from{transform:rotate(9deg)}to{transform:rotate(5deg)}}#kid .g-lean{animation-name:gm,gm2}@keyframes gm{to{transform:rotate(-9deg)}}@keyframes gm2{from{transform:rotate(-9deg)}to{transform:rotate(-5deg)}}
+.g-nod{animation:gn .3s ease-in-out var(--gd) 6 alternate}@keyframes gn{to{transform:scale(1.03,.94)}}.g-shake{animation:gk .09s linear var(--gd) 22 alternate}@keyframes gk{from{transform:translateX(-3px)}to{transform:translateX(3px)}}.g-look{animation:gq 2s ease-in-out var(--gd)}@keyframes gq{0%,24.9%{transform:none}25%,55%{transform:scaleX(-1)}55.1%,100%{transform:none}}
+#ctl{width:min(100%,720px);justify-self:center}#ctl .row{justify-content:center}
 #sp{color:var(--hot);font-size:17px;line-height:1.2}#cap{margin:0;font-size:clamp(20px,3.5vw,28px);line-height:1.25;font-weight:700}
-#cow{grid-area:cow}#kid{grid-area:kid;background:none;box-shadow:none;padding:0}#cow,#kid{display:grid;justify-items:center;text-align:center;font-size:19px;width:100%}#cow svg,#kid svg{display:block;height:min(40dvh,330px);width:100%;overflow:visible}#kid small{font-size:14px;font-weight:500}#ctl{grid-area:ctl;width:min(100%,720px)}#ctl .row{justify-content:center}
-.tk,.ohh{display:none}.talk .tk{display:inline;transform-box:fill-box;transform-origin:50% 50%;animation:tk .17s 9 alternate both}@keyframes tk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}.talk .sm{visibility:hidden}.oh .ohh{display:inline}.oh .tk{display:inline;animation:none}.oh .sm{visibility:hidden}
+.tk,.ohh{display:none}.talk .tk{display:inline;transform-box:fill-box;transform-origin:50% 50%;animation:tk .15s infinite alternate}@keyframes tk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}.talk .sm{visibility:hidden}.oh .ohh{display:inline}.oh .tk{display:inline;animation:none}.oh .sm{visibility:hidden}
 .talk .arm{transform-box:fill-box;transform-origin:50% 100%;animation:wv .4s 4 alternate}@keyframes wv{to{transform:rotate(9deg)}}.cross{transform-box:fill-box;transform-origin:50% 50%;animation:crs .14s 12 alternate}@keyframes crs{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
 .party{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}.party button{position:absolute;width:clamp(74px,14vw,122px);background:none;box-shadow:none;padding:0;pointer-events:auto;animation:pin 1.5s cubic-bezier(.2,.8,.3,1) var(--d) both,bob 1.9s ease-in-out calc(1.5s + var(--d)) infinite alternate}.party svg{display:block;width:100%;overflow:visible}.party text{font:800 29px 'Baloo 2','Trebuchet MS',sans-serif;text-anchor:middle;dominant-baseline:central}@keyframes pin{from{transform:translateY(110vh)}}@keyframes bob{from{transform:rotate(0)}to{transform:translateY(-14px) rotate(var(--w))}}.party.bye{transition:transform 1.7s ease-in;transform:translateY(-110vh)}
 .party i{position:absolute;width:15px;height:15px;margin:-7px;border-radius:50%;animation:bst .6s ease-out both}@keyframes bst{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}.party .ans{position:absolute;translate:-50% -50%;font-size:58px;line-height:1;color:var(--hot);-webkit-text-stroke:10px var(--paper);paint-order:stroke fill;animation:ans 1.2s ease-out both}@keyframes ans{from{transform:scale(.4)}25%{transform:scale(1.15)}75%{opacity:1}to{transform:translateY(-46px);opacity:0}}
@@ -101,7 +109,7 @@ details p{max-width:66ch;margin:6px 0}
 .moo.happy{animation:hop .35s 4 alternate}@keyframes hop{to{transform:translateY(-9px)}}
 .moo .yay{display:none}.moo.happy .yay{display:inline}.moo.happy .calm{display:none}
 @media(max-width:760px),(orientation:portrait){main{grid-template-columns:minmax(0,1fr);justify-items:center}main{gap:34px}#easel{width:min(100%,max(300px,calc(100dvh - 370px)))}aside{width:min(100%,680px);grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}#talk,#play,#end{grid-column:1/-1}#talk{grid-row:2;grid-template-columns:92px minmax(0,1fr)}#say{min-height:76px}h2{font-size:28px}#eq{font-size:34px;min-height:36px}}
-@media(max-width:699px){#demo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"show show" "bub bub" "cow kid" "ctl ctl";gap:12px}#show{width:min(100%,38dvh)}#bub{padding:8px 16px 10px;min-height:92px}#bub.sm::after{left:20%}#bub.sa::after{right:20%}#cap{font-size:19px}#cow svg,#kid svg{height:128px}#how .top h2{font-size:24px}#ctl .row{gap:8px}#ctl button{padding:8px 12px}}
+@media(max-width:699px){#stage{gap:12px;padding-bottom:172px}#show{width:min(100%,34dvh);order:-1}#bub{padding:8px 16px 10px;min-height:114px}#cap{font-size:19px}#how .top h2{font-size:19px;line-height:1.1}#how .top button{white-space:nowrap;flex:none}#how .top .row{flex:none}#how .top{gap:8px}#how .top h2{min-width:0;overflow-wrap:anywhere}.top button,#ctl button{padding:8px 12px}#ctl .row{gap:8px}#fwd:disabled{display:none}.actor>b,.actor>small{left:-32px;width:64px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.dot{display:none}}
 </style></head><body>
 <header><h1 id="title">Moo paint studio</h1><nav><button id="help" class="go">How to play</button><button id="lev">All levels</button><select id="mus" aria-label="Music and sound"><option value="stage">Stage pop</option><option value="band">Boy band pop</option><option value="dream">Slow and dreamy</option><option value="own" disabled>Our own song</option><option value="off">Sound off</option></select></nav></header>
@@ -111,9 +119,9 @@ details p{max-width:66ch;margin:6px 0}
 <div class="row"><button class="go" id="enter" type="submit">Start painting</button><button id="skip" type="button">Skip</button></div>
 <p>Your name stays on this device.</p></form></div>
 <div id="how" role="dialog" aria-modal="true" aria-label="How to play" hidden><div>
-<div class="top"><h2 id="showt">How to play</h2><button id="shut">Close</button></div>
-<div id="demo"><div id="bub"><b id="sp"></b><p id="cap" aria-live="polite"></p></div>
-<div id="cow"></div><svg id="show" viewBox="0 0 500 500" role="img" aria-label="Moo and the artist solving a small painting together"></svg><button id="kid" type="button"></button>
+<div class="top"><h2 id="showt">How to play</h2><div class="row"><button id="vo" aria-pressed="true">Voices on</button><button id="shut">Close</button></div></div>
+<div id="demo"><div id="stage"><div id="bub"><b id="sp"></b><p id="cap" aria-live="polite"></p></div>
+<svg id="show" viewBox="0 0 500 500" role="img" aria-label="Moo and the artist solving a small painting together"></svg><div id="cow" class="actor"></div><button id="kid" class="actor" type="button"></button></div>
 <div id="ctl"><div id="bar" aria-hidden="true"></div><div class="row"><button id="back">Back</button><button id="run">Pause</button><button id="fwd">Next</button><button id="try" class="go">Let me paint!</button></div></div></div>
 <h2 style="margin-top:34px">The rules</h2><div id="rules" class="cards"></div>
 <h2 style="margin-top:34px">What the numbers tell you</h2><div id="nums" class="cards"></div>
@@ -154,6 +162,7 @@ details p{max-width:66ch;margin:6px 0}
 <label for="from">Start the song at (seconds)</label><input id="from" type="number" min="0" step="1" inputmode="numeric" value="0" style="width:130px">
 <p id="own" aria-live="polite">No song chosen yet. The first 25 seconds from your start point will play after each win.</p>
 <p>Song links open YouTube, outside this game, where adverts may play. The videos are on the channels of Sony Pictures Animation (Golden), OneDirectionVEVO (Steal My Girl) and 88rising (Sanctuary, Afterthought). The songs belong to their owners, who are not connected with this game. The music inside the game was made for it.</p>
+<p>Moo and the artist speak with the voices that come with this device, so they sound different on each one. Turn them off with the Voices button in How to play.</p>
 <p>The name, progress and your song are kept in this browser on this device.</p></details>
 <script>
 {
@@ -286,7 +295,7 @@ const chap=l=>l.id.startsWith('sur')?CH.findIndex(c=>l.id.slice(3) in c[2])+1:l.
 const COL={S:'#8fd3ee',W:'#f1e4cc',R:'#e5383b',Y:'#ffd23f',O:'#ff8c42',B:'#2176c7',N:'#9c5a35',G:'#4caf50',P:'#ff7eb6',K:'#2c2540',T:'#7fd6c2',M:'#b9a7d6',D:'#2b3678',C:'#a8c8ff'};
 const CN={S:'sky blue',W:'cream',R:'red',Y:'yellow',O:'orange',B:'blue',N:'brown',G:'green',P:'pink',K:'ink',T:'mint',M:'lilac',D:'midnight',C:'pale blue'};
 const $=i=>document.getElementById(i),KEY='moo-studio-1',U=100;
-let S={v:1,cur:'house',placed:[],done:{},paint:{},facts:{},miss:{},sur:{},sound:true,star:{},name:'',asked:0,draft:'',how:0,help:0,music:'stage',from:0,own:'',look:0},L,hist=[],drag=null,ghost=null,fresh=-1,mark=null,hintK=-1,hintS=0,brush=null,popNew=false,cur=null,ac,bus=null,ownRaw=null,ownBuf=null,noise,tm=[];
+let S={v:1,cur:'house',placed:[],done:{},paint:{},facts:{},miss:{},sur:{},sound:true,star:{},name:'',asked:0,draft:'',how:0,help:0,music:'stage',from:0,own:'',look:0,voice:1},L,hist=[],drag=null,ghost=null,fresh=-1,mark=null,hintK=-1,hintS=0,brush=null,popNew=false,cur=null,ac,bus=null,ownRaw=null,ownBuf=null,noise,tm=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const later=(f,t)=>tm.push(setTimeout(f,t)),hush=()=>{if(bus){const b=bus;bus=null;try{b.gain.cancelScheduledValues(0);b.gain.setTargetAtTime(0,ac.currentTime,.05)}catch(e){}setTimeout(()=>b.disconnect(),400)}},stop=()=>{tm.forEach(clearTimeout);tm=[];hush()};
 const SC=[0,2,4,7,9],freq=n=>261.63*2**((SC[n%5]+12*Math.floor(n/5))/12);
@@ -451,7 +460,7 @@ const LOOK=[
  {k:'#8d5a3b',h:'#241a1a',s:'#ffd23f',back:'M20 62a18 18 0 0 1 4-30a20 20 0 0 1 26-18a20 20 0 0 1 30 2a20 20 0 0 1 18 22a18 18 0 0 1 2 26a14 14 0 0 1-12 18H32a14 14 0 0 1-12-20Z',front:'M29 54Q30 28 60 28T91 54Q82 40 72 44Q62 34 52 43Q40 38 29 54Z'},
  {k:'#f3cfb0',h:'#c9502a',s:'#2176c7',back:'M26 56Q24 20 60 20T94 56V84Q94 92 84 92H36Q26 92 26 84Z',front:'M29 60V46Q32 24 60 24T91 46V60Q88 48 82 46H38Q32 48 29 60Z'},
  {k:'#d9a074',h:'#d6245f',s:'#1f8f8c',back:'M28 56Q26 22 60 20T92 56V72H28Z',front:'M29 56Q30 22 62 22Q92 24 91 56Q84 40 66 38Q48 38 29 56Z',ph:1}];
-function kid(n){const q=LOOK[n%LOOK.length];return `<svg class="moo kid" viewBox="0 0 120 215" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="${q.back}" fill="${q.h}"/><path d="M42 206V176H57V206ZM63 206V176H78V206Z" fill="#2b3678"/><path d="M36 214a10 9 0 0 1 21 0ZM63 214a10 9 0 0 1 21 0Z" fill="#d6245f"/>
+function kid(n){const q=LOOK[n%LOOK.length];return `<svg viewBox="0 0 120 215" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="${q.back}" fill="${q.h}"/><g class="lg"><path d="M42 206V176H57V206Z" fill="#2b3678"/><path d="M36 214a10 9 0 0 1 21 0Z" fill="#d6245f"/></g><g class="lg l2"><path d="M63 206V176H78V206Z" fill="#2b3678"/><path d="M63 214a10 9 0 0 1 21 0Z" fill="#d6245f"/></g>
 <path d="M88 118Q106 134 102 160" fill="none" stroke="${q.k}" stroke-width="13" stroke-linecap="round"/><path d="M51 84H69V108H51Z" fill="${q.k}"/><path d="M40 104Q60 96 80 104Q92 108 92 124L88 184H32L28 124Q28 108 40 104Z" fill="${q.s}"/><path d="M42 122H78V184H42Z" fill="#fffaf0"/><path d="M46 104V124M74 104V124" stroke="#fffaf0" stroke-width="6"/><circle cx="52" cy="140" r="5" fill="#d6245f"/><circle cx="67" cy="152" r="6" fill="#2176c7"/><circle cx="53" cy="168" r="6" fill="#4caf50"/>
 <g class="arm"><path d="M32 118Q12 116 14 92" fill="none" stroke="${q.k}" stroke-width="13" stroke-linecap="round"/><path d="M19 100L6 58" stroke="#a8683a" stroke-width="5" stroke-linecap="round"/><path d="M9 62L0 60Q-2 46 2 38Q12 46 12 58Z" fill="#ffd23f"/></g>
 <ellipse cx="60" cy="62" rx="31" ry="32" fill="${q.k}"/><circle cx="29" cy="64" r="6" fill="${q.k}"/><circle cx="91" cy="64" r="6" fill="${q.k}"/><path d="${q.front}" fill="${q.h}"/><circle cx="40" cy="75" r="6" fill="#ff6f8a" opacity=".45"/><circle cx="80" cy="75" r="6" fill="#ff6f8a" opacity=".45"/><path d="M76 66l9-3" stroke="#2176c7" stroke-width="4" stroke-linecap="round"/>
@@ -459,38 +468,56 @@ ${q.ph?'<path d="M28 60Q28 14 60 14T92 60" fill="none" stroke="#2c2540" stroke-w
 <g class="calm"><g class="blink"><circle cx="48" cy="62" r="6" fill="#2c2540"/><circle cx="72" cy="62" r="6" fill="#2c2540"/><circle cx="50" cy="60" r="2" fill="#fff"/><circle cx="74" cy="60" r="2" fill="#fff"/></g><path class="sm" d="M52 78Q60 86 68 78" fill="none" stroke="#8f1440" stroke-width="3.500" stroke-linecap="round"/></g>
 <g class="yay" fill="none" stroke-width="4" stroke-linecap="round"><path d="M42 63Q48 54 54 63M66 63Q72 54 78 63" stroke="#2c2540"/><path class="sm" d="M49 76Q60 92 71 76Z" fill="#8f1440" stroke="#8f1440"/></g>
 <g class="ohh"><path d="M41 49Q47 43 53 47M67 47Q73 43 79 49" fill="none" stroke="#2c2540" stroke-width="3.500" stroke-linecap="round"/></g><ellipse class="tk" cx="60" cy="81" rx="8" ry="7" fill="#8f1440"/></svg>`}
-const cowBody=()=>`<svg class="moo cowy" viewBox="0 0 120 215" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M96 180Q116 176 112 150" fill="none" stroke="#2c2540" stroke-width="5" stroke-linecap="round"/><circle cx="112" cy="148" r="6" fill="#d6245f"/><path d="M34 180H56V212H34ZM64 180H86V212H64Z" fill="#fff"/><path d="M34 202H56V213H34ZM64 202H86V213H64Z" fill="#2c2540"/><path d="M36 100Q18 118 20 160Q22 190 60 190T100 160Q102 118 84 100Z" fill="#fff"/><path d="M22 136Q34 128 36 146T22 164ZM98 122Q84 122 88 138T100 150Z" fill="#2c2540"/><path d="M38 118H82L88 182H32Z" fill="#2176c7"/><circle cx="50" cy="146" r="6" fill="#ffd23f"/><circle cx="70" cy="158" r="7" fill="#ff7eb6"/><circle cx="54" cy="170" r="5" fill="#7fd6c2"/><path d="M26 128Q6 138 12 160" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+const cowBody=()=>`<svg viewBox="0 0 120 215" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M96 180Q116 176 112 150" fill="none" stroke="#2c2540" stroke-width="5" stroke-linecap="round"/><circle cx="112" cy="148" r="6" fill="#d6245f"/><g class="lg"><path d="M34 176H56V212H34Z" fill="#fff"/><path d="M34 202H56V213H34Z" fill="#2c2540"/></g><g class="lg l2"><path d="M64 176H86V212H64Z" fill="#fff"/><path d="M64 202H86V213H64Z" fill="#2c2540"/></g><path d="M36 100Q18 118 20 160Q22 190 60 190T100 160Q102 118 84 100Z" fill="#fff"/><path d="M22 136Q34 128 36 146T22 164ZM98 122Q84 122 88 138T100 150Z" fill="#2c2540"/><path d="M38 118H82L88 182H32Z" fill="#2176c7"/><circle cx="50" cy="146" r="6" fill="#ffd23f"/><circle cx="70" cy="158" r="7" fill="#ff7eb6"/><circle cx="54" cy="170" r="5" fill="#7fd6c2"/><path d="M26 128Q6 138 12 160" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
 <g class="arm"><path d="M94 126Q112 120 108 96" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M103 104L116 60" stroke="#a8683a" stroke-width="5" stroke-linecap="round"/><path d="M111 64L120 62Q124 48 120 40Q110 48 109 60Z" fill="#d6245f"/><circle cx="107" cy="98" r="8" fill="#2c2540"/></g>${$('moo').innerHTML}<ellipse class="tk" cx="60" cy="108" rx="11" ry="8" fill="#8f1440"/></svg>`;
 const DEMO={id:'mush',w:5,h:5,r:[[0,0,5,2,'R',2,1],[0,2,1,3,'S',0,3],[1,2,3,2,'W',2,2],[4,2,1,3,'S',4,3],[1,4,3,1,'G',2,4]]};
 const dp=k=>{const q=DEMO.r[k];return{x:q[0],y:q[1],w:q[2],h:q[3],k}},wrong={x:0,y:3,w:3,h:1,k:1},dall=[0,1,2,3,4].map(dp);
-/* who speaks (m Moo, a artist), what they say, mood (h happy, o oh no), then the board; go: the player does this move; pop: balloons */
+/* w: who speaks (m Moo, a artist); t: the line; x: where [Moo, artist] stand (-1 to 0 left of the board, 5 to 6 right of it);
+   g: what [Moo, artist] do; e: mood (h happy, o oh no); then the board; go: the player does this move; pop: balloons */
+const hey=()=>S.name?', '+S.name:'';
 const STEP=[
- {w:'a',t:()=>S.name?`Hi, Moo! I am ${S.name}. What is this place?`:'Hi, Moo! What is this place?',p:[]},
- {w:'m',t:()=>`Moo-llo, ${nm()}! This is my paint studio. A secret picture is hiding on this board!`,e:'h',moo:1,p:[]},
- {w:'a',t:'Ooh, I love secrets! How do we find it?',e:'h',p:[]},
- {w:'m',t:'We paint! Each number says how many squares it wants. This 10 wants 10 squares.',p:[],ring:0},
- {w:'a',t:'So I slide my finger from corner to corner?',p:[],m:dp(0)},
- {w:'m',t:'SPLAT! 2 rows of 5 makes 10. You are a natural!',e:'h',p:[dp(0)],f:1},
- {w:'a',t:'This is easy! My 3 can go across, like this.',e:'h',p:[dp(0)],m:wrong},
- {w:'a',t:'Uh-oh. Moo, why is the 6 so cross with me?',e:'o',bad:1,p:[dp(0),wrong],no:2},
- {w:'m',t:'Hee hee! Your 3 is sitting in its spot. Tap that patch to lift it off!',p:[dp(0),wrong],m:wrong,tap:1,no:2,go:1},
- {w:'a',t:'Sorry, 6! What if my 3 goes down instead?',p:[dp(0)],m:dp(1)},
- {w:'m',t:'Moo-vellous! Now the 6 is happy: 2 rows of 3.',e:'h',p:[dp(0),dp(1),dp(2)],f:1},
- {w:'a',t:'And another 3 goes down here. What is left?',p:[dp(0),dp(1),dp(2),dp(3)],f:1},
- {w:'m',t:'Just one! You do it. Slide across the last 3 squares.',p:[dp(0),dp(1),dp(2),dp(3)],m:dp(4),go:1},
- {w:'a',t:'WOW! It is a mushroom, and it is alive!',e:'h',p:dall,win:1,cheer:1},
- {w:'m',t:'Fill every square and your picture wakes up. But that is not the best bit...',p:dall,win:1},
- {w:'a',t:'There is MORE? Tell me, tell me!',e:'h',p:dall,win:1},
- {w:'m',t:'BALLOONS! Quick, pop them all!',e:'h',p:dall,win:1,pop:1},
- {w:'m',t:()=>`Pop-tastic! You get balloons after every painting. Ready to paint, ${nm()}?`,e:'h',p:dall,win:1}];
+ {w:'a',t:'Hello? Is anybody here?',x:['hide',5.5],g:['','look'],p:[]},
+ {w:'m',t:()=>`Moo-llo! Hi${hey()}! I'm Moo. Welcome to my paint studio!`,x:[-.4,5.6],g:['jump',''],e:'h',moo:1,p:[]},
+ {w:'a',t:"Wow, hi Moo! What's on that big board?",x:[-.5,5.25],g:['','look'],e:'h',p:[]},
+ {w:'m',t:"Okay, come closer. There's a secret picture hiding in there!",x:[5.22,5.8],g:['lean',''],p:[]},
+ {w:'a',t:'Ooh, I love secrets! How do we find it?',x:[5.22,5.75],g:['','jump'],e:'h',p:[]},
+ {w:'m',t:'We paint! See this 10? It wants 10 squares.',x:[-.3,5.4],g:['lean',''],p:[],ring:0},
+ {w:'a',t:'So I slide my finger from corner to corner?',x:[-.5,5.25],g:['nod','lean'],p:[],m:dp(0)},
+ {w:'m',t:"Splat! 2 rows of 5 makes 10. You're so good at this!",x:[-.4,5.4],g:['spin','jump'],e:'h',p:[dp(0)],f:1},
+ {w:'a',t:'This is easy! My 3 can go across. Watch me!',x:[5.5,-.3],g:['',''],e:'h',p:[dp(0)],m:wrong},
+ {w:'a',t:"Uh-oh. Moo, why is the 6 so cross with me?",x:[5.25,5.8],g:['','shake'],e:'o',bad:1,p:[dp(0),wrong],no:2},
+ {w:'m',t:"Hee hee, I do that all the time! Your 3 is in its spot. Tap the blue patch to lift it off.",x:[5.4,5.85],g:['nod',''],p:[dp(0),wrong],m:wrong,tap:1,no:2,go:1},
+ {w:'a',t:'Sorry, 6! What if my 3 goes down instead?',x:[5.5,-.35],g:['nod','lean'],p:[dp(0)],m:dp(1)},
+ {w:'m',t:'Yes! Look, now the 6 is happy. 2 rows of 3!',x:[5.35,-.45],g:['jump','jump'],e:'h',p:[dp(0),dp(1),dp(2)],f:1},
+ {w:'a',t:"And another 3 goes down here. What's left?",x:[-.5,5.35],g:['','look'],p:[dp(0),dp(1),dp(2),dp(3)],f:1},
+ {w:'m',t:"Just one, and it's all yours! Slide across the last 3 squares.",x:[-.42,5.55],g:['lean',''],p:[dp(0),dp(1),dp(2),dp(3)],m:dp(4),go:1},
+ {w:'a',t:"Wow! It's a mushroom! And it's alive!",x:[-.35,5.35],g:['jump','jump'],e:'h',p:dall,win:1,cheer:1},
+ {w:'m',t:"Fill every square and your picture wakes up. But guess what? That's not even the best bit!",x:[5.22,5.8],g:['lean',''],p:dall,win:1},
+ {w:'a',t:"There's more? Tell me, tell me!",x:[5.22,5.72],g:['','jump'],e:'h',p:dall,win:1},
+ {w:'m',t:'Balloons! Quick, pop them all!',x:[-.5,5.5],g:['dance','dance'],e:'h',p:dall,win:1,pop:1},
+ {w:'m',t:()=>`Pop-tastic! You get balloons after every painting. So${hey()}, are you ready to paint?`,x:[5.22,5.75],g:['jump','jump'],e:'h',p:dall,win:1}];
 function pic(l,st){if(st.win)return scene(l,l===DEMO&&!$('how').hidden&&st.cheer);let s='';const has=k=>st.p.some(p=>p.k===k);
   for(let i=1;i<Math.max(l.w,l.h);i++)s+=(i<l.w?`<path d="M${i*U} 0V${l.h*U}" stroke="#d9cdb4" stroke-width="3"/>`:'')+(i<l.h?`<path d="M0 ${i*U}H${l.w*U}" stroke="#d9cdb4" stroke-width="3"/>`:'');
   st.p.forEach((p,i)=>s+=patch(p,COL[l.r[p.k][4]],st.f&&i===st.p.length-1));
   l.r.forEach((q,k)=>{const on=has(k),d=/[RBNDKG]/.test(q[4]),x=q[5]*U+50,y=q[6]*U+50,no=st.no===k,face=no&&l===DEMO;s+=(face?'<g class="cross">':'')+(on?'':`<circle cx="${x}" cy="${y}" r="38" fill="${no?'#c4161c':'#2c2540'}"/>`)+(no||st.ring===k?`<circle class="pulse" cx="${x}" cy="${y}" r="47" fill="none" stroke="${no?'#c4161c':'#d6245f'}" stroke-width="7"/>`:'')+(face?`<circle cx="${x-19}" cy="${y-40}" r="15" fill="#fff" stroke="#c4161c" stroke-width="4"/><circle cx="${x+19}" cy="${y-40}" r="15" fill="#fff" stroke="#c4161c" stroke-width="4"/><circle cx="${x-15}" cy="${y-37}" r="6" fill="#2c2540"/><circle cx="${x+15}" cy="${y-37}" r="6" fill="#2c2540"/><path d="M${x-38} ${y-62}L${x-6} ${y-50}M${x+38} ${y-62}L${x+6} ${y-50}" stroke="#2c2540" stroke-width="8" stroke-linecap="round"/>`:'')+`<text x="${x}" y="${y+4}" font-size="46" fill="${on&&!d?'#2c2540':'#fff'}">${q[9]||q[2]*q[3]}</text>${face?'</g>':''}`});
   if(st.m)s+=(st.tap?'':box2(st.m))+hand(st.m,st.tap);
   return s}
-/* silly voices: Moo is low, the artist is high */
-function voice(w,t){const n=Math.min(11,Math.round(t.length/6)),b=w==='m'?150:430;for(let i=0;i<n;i++){const f=b*(1+((t.charCodeAt(i*5%t.length)*7)%9)/16);glide(f,f*(i===n-1&&/\?$/.test(t)?1.5:1.08),i*.095,.075,w==='m'?'triangle':'sine',w==='m'?.13:.07)}}
+/* Voices. Moo sounds like a cheerful teenager, the artist like a nine year old. Only voices that live on the device are used,
+   so the player's name is never sent to an online voice service. Without one, they babble in silly sounds. */
+const SP=window.speechSynthesis;let line_=0,vt=[];
+const babble=(w,t)=>{const n=Math.min(11,Math.round(t.length/6)),b=w==='m'?300:470;for(let i=0;i<n;i++){const f=b*(1+((t.charCodeAt(i*5%t.length)*7)%9)/16);glide(f,f*(i===n-1&&/\?$/.test(t)?1.5:1.08),i*.095,.075,w==='m'?'triangle':'sine',w==='m'?.11:.07)}};
+const GIRL=/\b(Joelle|Ava|Zoe|Allison|Nicky|Samantha|Susan|Noelle|Serena|Kate|Stephanie|Martha|Matilda|Karen|Catherine|Moira|Fiona|Tessa|Isha|Veena|Sangeeta|Heera|Neerja|Zira|Aria|Jenny|Michelle|Ana|Hazel|Libby|Sonia|Linda|Heather|Female)\b/i,
+ ODD=/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Ralph|Junior|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Daniel|Alex|Arthur|Gordon|Aaron|Rishi|Oliver|Jamie|Tom|Evan|Nathan|Lee|David|Mark|George|James|Ravi|Male)\b/i;
+function voices(){const me=(navigator.language||'en-US').replace('_','-').toLowerCase(),L=(SP?SP.getVoices():[]).filter(v=>v.localService&&/^en/i.test(v.lang)).map(v=>{const n=v.name+' '+v.voiceURI;return{v,s:(v.lang.replace('_','-').toLowerCase()===me?3:0)+(/premium|enhanced|natural|neural/i.test(n)?6:0)+(GIRL.test(v.name)?5:0)-(ODD.test(v.name)?14:0)}}).sort((a,b)=>b.s-a.s);
+  if(!L.length)return null;const m=L[0],k=L.find(q=>q.v.name!==m.v.name&&q.s>=5&&q.s>=m.s-6)||m;return{m:m.v,a:k.v}}
+const quiet=()=>{line_++;vt.forEach(clearTimeout);vt=[];if(SP)try{SP.cancel()}catch(e){}};
+function talk(w,t,done){quiet();const id=line_,go=f=>()=>{if(id===line_)f()},by_=1100+t.length*62;let on=0,over=0;const end=go(()=>{if(over)return;over=1;done()});
+  const silly=go(()=>{if(on||over)return;on=2;if(SP)try{SP.cancel()}catch(e){}babble(w,t);vt.push(setTimeout(end,by_))}),V=S.sound&&S.voice&&voices();
+  if(!V&&SP&&S.sound&&S.voice&&(talk.w=(talk.w||0)+1)<8){vt.push(setTimeout(()=>talk(w,t,done),200));return} // some browsers list the device's voices a moment late
+  if(!V)return silly();
+  const u=new SpeechSynthesisUtterance(t.replace('Moo-llo','Moo-lo').replace('Pop-tastic','Pop tastic'));u.voice=V[w];u.lang=V[w].lang;u.pitch=w==='m'?1.22:1.65;u.rate=w==='m'?1.06:1.12;u.volume=1;
+  u.onstart=go(()=>{if(on!==2)on=1});u.onend=()=>{on===1?end():silly()};u.onerror=silly;talk.u=u;SP.speak(u);
+  vt.push(setTimeout(silly,1800),setTimeout(end,4500+t.length*130))}
 /* balloons: each carries a sum from the painting, and popping it shows the answer */
 let party=null;
 const noParty=()=>{if(party){clearTimeout(party.t);party.el.remove();party=null}};
@@ -506,21 +533,44 @@ function balloons(host,rs,done,stay){noParty();const N=8,el=document.createEleme
     if(!me.left)setTimeout(()=>{if(party===me){noParty();done()}},1100)};
   if(!stay)me.t=setTimeout(()=>{el.classList.add('bye');me.t=setTimeout(()=>{if(party===me)noParty()},1800)},16000)}
 let di=0,dplay=true,dt=0,tryR=null;
-const cast=()=>{$('cow').innerHTML=cowBody()+'<b>Moo</b>';$('kid').innerHTML=kid(S.look)+`<b></b><small>Tap for a new look</small>`;$('kid').querySelector('b').textContent=nm();$('showt').textContent=`The Moo and ${nm()} show`};
+const calm_=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,wrap_=(svg,n,k)=>`<span class="flip"><span class="ges"><span class="moo live">${svg}</span></span></span><b>${n}</b>${k||''}`;
+const pos={cow:null,kid:null},wk={};
+const cast=()=>{$('cow').innerHTML=wrap_(cowBody(),'Moo');$('kid').innerHTML=wrap_(kid(S.look),'','<small>Tap me!</small>');$('kid').querySelector('b').textContent=nm();$('showt').textContent=`The Moo and ${nm()} show`;$('vo').textContent=S.voice?'Voices on':'Voices off';$('vo').setAttribute('aria-pressed',!!S.voice);pos.cow=pos.kid=null};
+function spot(x){ // a place on the stage, in pixels
+  const g=$('stage').getBoundingClientRect(),b=$('show').getBoundingClientRect(),nar=innerWidth<700,lane=b.left-g.left,h=nar?126:Math.min(b.height*.88,lane*1.1,330),hide=x==='hide';
+  $('stage').style.setProperty('--ah',h+'px');
+  if(nar){const m=h*.3,X=x;if(hide)return{x:-h*.5,y:g.height-24,h};return{h,x:m+(X+1)/7*(g.width-2*m),y:g.height-24}}
+  const X=hide?2.5:x;return{h,x:X<0?lane+X*lane:X>5?b.right-g.left+(X-5)*lane:lane+X/5*b.width,y:b.bottom-g.top+6}}
+function move(id,x,to,snap,look){ // walk there, then turn to face the friend
+  const el=$(id),was=pos[id],nar=innerWidth<700;clearTimeout(wk[id]);const from=was||spot(id==='kid'?7.2:x),d=Math.abs(to.x-from.x),far=!snap&&!calm_()&&d>14,sec=far?Math.max(.5,Math.min(1.9,d/300)):0;
+  if(!was){el.style.transition='none';el.style.transform=`translate(${from.x}px,${from.y}px)`;void el.offsetWidth}
+  const over=was&&(from.x-to.x)*0===0&&Math.sign(was.v)!==Math.sign((x==='hide'?2.5:x)-2.5);
+  el.style.zIndex=!nar&&(x==='hide'||id==='cow'&&(over||was&&was.h))?0:2;
+  el.style.transition=sec?`transform ${sec}s cubic-bezier(.35,.05,.45,1)`:'none';el.style.transform=`translate(${to.x}px,${to.y}px)`;
+  const left=v=>el.querySelector('.flip').style.transform=(id==='cow')===v?'scaleX(-1)':'';
+  if(far){el.classList.add('walk');left(to.x<from.x)}else{el.classList.remove('walk');left(look<to.x)}
+  if(far)wk[id]=setTimeout(()=>{el.classList.remove('walk');if(x!=='hide')el.style.zIndex=2;left(look<to.x)},sec*1000);
+  el.classList.toggle('hid',x==='hide');pos[id]={x:to.x,y:to.y,v:(x==='hide'?2.5:x)-2.5,h:x==='hide'};return sec}
+function block(st,snap){const A=spot(st.x[0]),K=spot(st.x[1]),W=$('stage').clientWidth,gap=A.h*(innerWidth<700?.52:.44);
+  if(st.x[0]!=='hide')A.x=Math.max(A.h*.27,Math.min(W-A.h*.27,A.x));K.x=Math.max(K.h*.24,Math.min(W-K.h*.24,K.x));
+  if(st.x[0]!=='hide'&&Math.abs(A.x-K.x)<gap)A.x=K.x+(K.x>W/2?-gap:gap); // never on top of each other
+  const a=A.x,b=K.x,s=[move('cow',st.x[0],A,snap,b),move('kid',st.x[1],K,snap,a)];
+  ['cow','kid'].forEach((id,i)=>{const g=$(id).querySelector('.ges');g.className='ges';void g.offsetWidth;if(st.g[i]){g.style.setProperty('--gd',(s[i]*.9).toFixed(2)+'s');g.classList.add('g-'+st.g[i])}});
+  const B=$('bub'),x=st.w==='m'?a:b;B.className=x<W/2?'sm':'sa';const l=B.offsetLeft;B.style.setProperty('--tx',Math.max(26,Math.min(B.offsetWidth-50,x-l-12))+'px')}
 function paintShow(x){const st=STEP[di];$('show').innerHTML=pic(DEMO,x?{...st,m:null}:st)+(x?box2(x):'')}
 function frame(i){clearTimeout(dt);di=Math.max(0,Math.min(STEP.length-1,i));const st=STEP[di],end=di===STEP.length-1,t=typeof st.t==='function'?st.t():st.t;tryR=null;
-  st.pop?balloons($('how'),dall,()=>frame(di+1),1):noParty();
+  quiet();st.pop?balloons($('how'),dall,()=>frame(di+1),1):noParty();
   paintShow();$('show').style.touchAction=st.go?'none':'';$('show').classList.toggle('turn',!!st.go);
-  $('cap').textContent=t;const B=$('bub');B.className=st.w==='m'?'sm':'sa';void B.offsetWidth;B.classList.add('in');$('sp').textContent=st.w==='m'?'Moo':nm();
-  for(const [id,w] of [['cow','m'],['kid','a']]){const s=$(id).querySelector('svg'),me=st.w===w;s.classList.toggle('talk',me);s.classList.toggle('happy',me&&st.e==='h'||!!st.pop||!!st.cheer);s.classList.toggle('oh',st.e==='o'&&w==='a')}
+  $('cap').textContent=t;$('sp').textContent=st.w==='m'?'Moo':nm();block(st);const B=$('bub');void B.offsetWidth;B.classList.add('in');$('kid').style.pointerEvents=st.go?'none':'';
+  const face=me=>{for(const [id,w] of [['cow','m'],['kid','a']]){const c=$(id).querySelector('.moo').classList;c.toggle('talk',me&&st.w===w);c.toggle('happy',st.w===w&&st.e==='h'||!!st.pop||!!st.cheer);c.toggle('oh',st.e==='o'&&w==='a'&&!me)}};face(true);
   $('bar').innerHTML=STEP.map((_,j)=>`<i class="${j<=di?'on':''}"></i>`).join('');
   $('back').disabled=!di;$('fwd').disabled=end;$('run').textContent=end?'Watch again':dplay?'Pause':'Play';
-  if(st.moo)glide(190,120,0,.8,'sawtooth',.14);else if(st.bad)nope();else voice(st.w,t);
-  if(st.f)[0,1].forEach(j=>note(4+j,.25+j*.16));if(st.cheer){splash();[0,2,4,5,7,9].forEach((n,j)=>note(n,j*.15,.6))}
-  if(dplay&&!end&&!st.pop)dt=setTimeout(()=>frame(di+1),st.go?15000:Math.max(3000,1300+t.length*58)+(st.m?1500:0))}
+  if(st.bad)nope();const t0=Date.now(),said=()=>{face(false);if(dplay&&!end&&!st.pop&&!document.hidden)dt=setTimeout(()=>frame(di+1),st.go?12000:Math.max(650,(st.m?3600:2300)-(Date.now()-t0)))};
+  if(st.moo){glide(190,120,0,.6,'sawtooth',.12);dt=setTimeout(()=>talk(st.w,t,said),620)}else talk(st.w,t,said);
+  if(st.f)[0,1].forEach(j=>note(4+j,.25+j*.16));if(st.cheer){splash();[0,2,4,5,7,9].forEach((n,j)=>note(n,j*.15,.6))}}
 function joinIn(){ // the player paints and lifts on the show board
   const V=$('show');let a=null,id=null;const cell=e=>{const r=V.getBoundingClientRect(),b=V.clientLeft,z=r.width-2*b,c=v=>Math.max(0,Math.min(4,Math.floor(v/z*5)));return{x:c(e.clientX-r.left-b),y:c(e.clientY-r.top-b)}},in_=(c,r)=>c.x>=r.x&&c.x<r.x+r.w&&c.y>=r.y&&c.y<r.y+r.h;
-  V.onpointerdown=e=>{const st=STEP[di];if(!st.go||e.button)return;const c=cell(e);if(st.tap){if(in_(c,st.m)){yes();frame(di+1)}else nudge();return}
+  V.onpointerdown=e=>{const st=STEP[di];if(!st.go||e.button)return;quiet();const c=cell(e);if(st.tap){if(in_(c,st.m)){yes();frame(di+1)}else nudge();return}
     id=e.pointerId;try{V.setPointerCapture(id)}catch(x){}a=c;clearTimeout(dt);tryR=box({a,b:c});paintShow(tryR)};
   V.onpointermove=e=>{if(!a||e.pointerId!==id)return;const r=box({a,b:cell(e)});if(tryR&&r.x===tryR.x&&r.w===tryR.w&&r.y===tryR.y&&r.h===tryR.h)return;tryR=r;note(5+r.w*r.h%6,0,.08,.05);paintShow(r)};
   V.onpointerup=e=>{if(!a||e.pointerId!==id)return;a=null;const m=STEP[di].m,r=tryR;tryR=null;if(m&&r&&r.x===m.x&&r.y===m.y&&r.w===m.w&&r.h===m.h)frame(di+1);else nudge()};
@@ -528,7 +578,10 @@ function joinIn(){ // the player paints and lifts on the show board
   const nudge=()=>{nope();paintShow();$('cap').textContent=STEP[di].tap?'Nearly! Tap the blue patch, where the hand is.':'Nearly! Start at the hand and slide across 3 squares.'}}
 const rest=v=>document.querySelectorAll('header,main,#gal,details').forEach(e=>e.inert=v);
 function show(){stop();noParty();dplay=true;cast();$('how').hidden=false;$('how').scrollTop=0;document.body.style.overflow='hidden';rest(true);frame(0);$('shut').focus()}
-function shut(){clearTimeout(dt);noParty();$('how').hidden=true;document.body.style.overflow='';rest(false);S.how=1;save();$('help').focus({preventScroll:true})}
+function shut(){clearTimeout(dt);quiet();noParty();$('how').hidden=true;document.body.style.overflow='';rest(false);S.how=1;save();$('help').focus({preventScroll:true})}
+document.addEventListener('visibilitychange',()=>{if($('how').hidden)return;if(document.hidden){clearTimeout(dt);quiet()}else if(dplay&&!STEP[di].pop&&di<STEP.length-1)frame(di)});
+addEventListener('resize',()=>{if(!$('how').hidden&&pos.cow)block({...STEP[di],g:['','']},1)});
+if(SP)try{SP.getVoices()}catch(e){}
 
 const by=()=>S.name?S.name+', ':'',up=t=>S.name?t[0].toLowerCase()+t.slice(1):t;
 function names(){$('title').textContent=S.name?S.name+"'s paint studio":'Moo paint studio';$('galt').textContent=S.name?S.name+"'s gallery":'Your gallery';$('rename').textContent=S.name?'Change name':'Add your name'}
@@ -553,8 +606,8 @@ function howto(){
    ['Help, I am stuck!','The 6 turns red because the blue patch is in its way. There is no space for 6 squares.',{p:[across],no:0}],
    ['Fixed!','Tap the blue patch to lift it off. Paint it going down, and now the 6 fits.',{p:[down,six1]}]
   ].map(([t,d,st])=>`<div><svg viewBox="0 0 330 330" aria-hidden="true"><g transform="translate(15 15)">${pic(B,st)}</g></svg><b>${t}</b><p>${d}</p></div>`).join('');
-  joinIn();$('kid').onclick=()=>{S.look=(S.look+1)%LOOK.length;save();const o=$('kid').querySelector('svg').getAttribute('class');$('kid').querySelector('svg').outerHTML=kid(S.look);$('kid').querySelector('svg').setAttribute('class',o);note(S.look+4,0,.3)};$('help').onclick=show;$('shut').onclick=shut;$('back').onclick=()=>{dplay=false;frame(di-1)};$('fwd').onclick=()=>{dplay=false;frame(di+1)};
-  $('run').onclick=()=>{if(di===STEP.length-1){dplay=true;frame(0)}else{dplay=!dplay;frame(di)}};
+  joinIn();$('kid').onclick=()=>{S.look=(S.look+1)%LOOK.length;save();$('kid').querySelector('.moo').innerHTML=kid(S.look);note(S.look+4,0,.3)};$('vo').onclick=()=>{S.voice=S.voice?0:1;save();$('vo').textContent=S.voice?'Voices on':'Voices off';$('vo').setAttribute('aria-pressed',!!S.voice);frame(di)};$('help').onclick=show;$('shut').onclick=shut;$('back').onclick=()=>{dplay=false;frame(di-1)};$('fwd').onclick=()=>{dplay=false;frame(di+1)};
+  $('run').onclick=()=>{if(di===STEP.length-1){dplay=true;frame(0)}else{dplay=!dplay;if(dplay)frame(di);else{clearTimeout(dt);quiet();$('run').textContent='Play'}}};
   $('try').onclick=()=>{shut();delete S.done.p1;open('p1');scrollTo({top:0})};
   $('how').onkeydown=e=>{if(e.key==='Escape')shut()}}
 function start(d){let o=d&&d.v?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
